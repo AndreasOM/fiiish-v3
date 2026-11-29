@@ -6,6 +6,7 @@ Status: proposal. Hours come from a simulation of a typical player (inputs under
 
 ## Goals
 
+- **Hard constraint: the first hour feels satisfying.** An upgrade every run or two at the start, every skill at L3 after about an hour (see [Pacing](#pacing-first-cycle-casual)). When it conflicts with a price or an income number, those give way.
 - A casual player maxes every skill in about **15 hours** on the first playthrough.
 - An optimized player needs about 9 hours. **Floor: never under 2 hours.** The floor is checked in the simulation, not enforced in the game.
 - Upgrades come often early on. Later waits are longer but always end in a big reward.
@@ -112,13 +113,36 @@ Simulated income per minute of swimming:
 
 Explosion and Rain carry most of the income, and that share grows with their levels.
 
+### Measured income (2026-11-29)
+
+Real game, headless, invincible autopilot, 30 game minutes per run, 2 seeds. The range is a lazy pilot that stays in the middle to a greedy one that chases every coin; a real player sits in between. Coins per minute of swimming, all skills at the same level:
+
+| Level | Old zones   | martin zones | Whole pool today | Diluted pool, new Luck |
+|-------|-------------|--------------|------------------|------------------------|
+| L0    | 10–40       | 78–114       | 36–69            | 16–46                  |
+| L1    | 14–47       | 89–128       | 44–78            | 21–54                  |
+| L2    | 27–58       | 111–145      | 60–90            | 35–66                  |
+| L3    | 59–86       | 154–178      | 94–124           | 62–92                  |
+| L4    | ≈ 200       | 300–320      | ≈ 230            | 140–176                |
+| L5    | 1 700–1 830 | 2 370–2 570  | 1 860–2 150      | 670–720                |
+
+- The first three columns use today's Luck. "Diluted pool" is the pool at about 0.8–0.9 coins/s (the target in `ZONE_RULES.md`) with the new Luck values.
+- **Luck:** with today's values L5 pays 8–9 times L4, because chains only end at the cooldown. With the new values it is 4–5 times, and chains end on their own. Occasional coin mayhem is wanted, a chain that never ends is not.
+- **Zone coins decide the income up to L2.** From L4 on Explosion and Rain carry it, and the zones change it by 30–60 % only. That is intended: it rewards investing in skills.
+- **The simulation is too optimistic early:** it assumes about 110 coins per minute in the first hour, a diluted pool gives 16–66 at L0–L2.
+- Not measured: diluting the pool with zones that have no specials. Chains start from specials placed in zones, so fewer of them also lowers the income from L3 on.
+
+- [ ] Rerun the simulation with the measured income instead of the casual inputs above.
+- [ ] Make the first hour hold (see [Goals](#goals)) with the diluted pool: lower the start price, raise the early Explosion and Rain values, or both.
+- [ ] Measure how many specials the low coin zones need, so the income from L3 on doesn't drop with the dilution.
+
 Buy order:
 - Players who buy in a bad order (weak skills first) still finish in about **24 h**, with no wait longer than about 5 h.
 - Without the capstone lock that was 39 h, with a 10 h wait.
 
 ## Income
 
-- Coins in zones: about 1 coin/s or less (see `ZONE_RULES.md`).
+- Coins in zones: about 0.8–1.0 coins/s on average per difficulty band, uneven on purpose (see `ZONE_RULES.md`).
 - Achievements: about 14 000 coins and 56 skill points in total, paid **once per save**. Not repeated after rebirth or Ascension.
 - Skilled players earn more by surviving longer and taking brave lines. They're never forced into danger.
 - [ ] Dying on purpose early must not pay better than surviving. Add a check to the simulation (coins per minute for short vs. long runs).

@@ -2,7 +2,8 @@
 
 Checklist for designing classic zones (`godot/Resources/Zones/*.nzne`).
 Numbers come from building and playtesting the `30NN_martin_*` zones.
-Existing zones don't follow all of these yet; they'll be adjusted later.
+Existing zones don't follow all of these. Shipped zones stay as they are unless one is really broken; new zones balance them out.
+The rules evolve as we learn more.
 
 Basics: the world scrolls at 240 px/s, so a 4096 px zone lasts about 17 s. The visible screen is y −512..+512.
 
@@ -89,7 +90,9 @@ The game is about swimming. Coins are a bonus. Surviving is what has to feel chi
 - [ ] Zones without coins are fine.
 - [ ] Not every coin has to be reachable without upgrades. Coins that only a bigger magnet can pull in are fine.
 - [ ] Coin lines don't have to be swimmable in one go. Missing coins is OK. Dying because you went for them is not.
-- [ ] Keep coins light. The martin pack (about 2–2.8 coins/s, ≈30 per 4096 px) is too coin heavy. Aim for roughly 1 coin/s (≈15 per 4096 px) or less, closer to the old zones. Short groups beat long unbroken lines.
+- [ ] Coins are a semi rare bonus, and uneven on purpose: a walk through the desert, then an oasis. Many zones have no coins, a few are rich.
+- [ ] What counts is the pool, not the single zone: about 0.8–1.0 coins/s on average over the zones of a difficulty band (see [Designers](#designers)).
+- [ ] Short groups beat long unbroken lines.
 - [ ] A jackpot zone can go clearly higher, but only rarely. Harder zones put more of their coins on brave lines, not more coins overall.
 - [ ] Coin centres are ≥ ~35 px from rock and kelp pixels (include kelp sway). Coins draw under obstacles, so they hide otherwise.
 - [ ] Brave coins sit in valleys about 190 px past the safe line. The magnet makes coins near tips free.
@@ -108,6 +111,22 @@ The game is about swimming. Coins are a bonus. Surviving is what has to feel chi
 - [ ] Forks: the harder route carries the bigger reward. Never put the Explosion on the easy route.
 - [ ] Rain works as a finale: the coin rhythm leads into it.
 - [ ] Explosion spawns its coins 50 px ahead of the fish with forward speed, so leave open water after it.
+
+## Designers
+
+Zones carry their designer in the filename. Each designer has a habit, and the pool gets its balance from the mix.
+
+Measured 2026-11-29 from the zone files (coins per second of swimming):
+
+| Zones                       | Count | Coins/s | Coins per zone | Zones without coins |
+|-----------------------------|-------|---------|----------------|---------------------|
+| Old pool (no designer name) | 40    | 0.76    | 7.7            | 18                  |
+| martin (`30NN_martin_*`)    | 19    | 2.37    | 32.3           | 0                   |
+
+- **martin** places too many coins: 1.8–3.9 coins/s in every zone. His zones are the oases.
+- **george** (`40NN_george_*`) gives very little to no coins: most zones have none, the others up to about 5. At most one special in every fourth zone, because from skill level 3 on a single Explosion or Rain pays more than a zone full of coins.
+- [ ] Every martin zone needs about 1.5–2 george zones at the same difficulty. That brings a band from about 2.4 to about 0.8–0.9 coins/s.
+- [ ] Order: difficulty 55–90 first (2 george zones each for 55, 62, 70, 80, 90; today these bands are almost only martin), then 22–46, then 2–11.
 
 ## Before shipping
 
