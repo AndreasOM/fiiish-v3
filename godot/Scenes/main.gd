@@ -8,6 +8,7 @@ const MarketingTrailerScript = "res://Features/Scripting/Scripts/marketing_trail
 const SteamScreenshotScript = "res://Features/Scripting/Scripts/steam_screenshot_script.gd"
 const OverlayTestScript = "res://Features/Scripting/Scripts/overlay_test_script.gd"
 const ZoneSelectionTestScript = "res://Features/Scripting/Scripts/zone_selection_test_script.gd"
+const SKILL_DIALOG_TEST_SCRIPT = "res://Features/Scripting/Scripts/skill_dialog_test_script.gd"
 
 @onready var achievement_config_manager: AchievementConfigManager = %AchievementConfigManager
 @onready var achievement_counter_manager: AchievementCounterManager = %AchievementCounterManager
@@ -411,6 +412,8 @@ func _handle_script( s: String ) -> void:
 			script = load(OverlayTestScript)
 		"ZoneSelectionTest":
 			script = load(ZoneSelectionTestScript)
+		"SkillDialogTest":
+			script = load( self.SKILL_DIALOG_TEST_SCRIPT )
 		_:
 			push_warning( "Unknown script >%s<" % s )
 			return
