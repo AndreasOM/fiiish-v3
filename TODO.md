@@ -52,6 +52,7 @@
 - [ ] Cleanup: Improve pause handling, once more
 - [ ] Debug: Mouse cursor disappearing
 - [ ] Task: Allow players to opt in to faster frame rates, and battery saver
+- [ ] Task: Add george zones (little to no coins). The pool is too coin heavy where martin zones dominate: 2.37 coins/s against 0.76 in the old pool.
 
 ## LATER
 
@@ -74,6 +75,7 @@
 - [ ] Task: Logger. Log output is plain `print` calls, with no levels and no way to filter or switch them off.
 - [ ] Task: `get_skill_price` returns -1 for an unknown skill, a missing level and a maxed skill alike.
 - [ ] Task: Highscores go to Steam only for a new local best, so a best that never reached Steam is not sent later.
+- [ ] Task: Luck at level 5 never lets a coin chain end, only the cooldown stops it. Level 5 pays 8-9 times the coins of level 4.
 
 ## Done
 
