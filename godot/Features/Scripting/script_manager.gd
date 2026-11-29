@@ -133,6 +133,12 @@ func swim_down() -> void:
 	event.pressed = true
 	Input.parse_input_event(event)
 
+func goto_swim() -> void:
+	var event = InputEventAction.new()
+	event.action = "Menu_GotoSwim"
+	event.pressed = true
+	Input.parse_input_event(event)
+
 func abort_swim() -> void:
 	self.game.abort_swim()
 	

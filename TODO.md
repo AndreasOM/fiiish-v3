@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-11-29
+#### OFFSTREAM
+- [x] Fixed game over restart in trailer and Steam screenshot scripts
+
 ### 2026-11-28
 #### OFFSTREAM
 - [x] Moved gameplay simulation to physics tick
