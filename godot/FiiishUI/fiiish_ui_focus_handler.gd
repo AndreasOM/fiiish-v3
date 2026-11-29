@@ -26,7 +26,7 @@ func _input(event : InputEvent) -> void:
 			if event.is_action_pressed("ui_focus_prev") and focus_owner.focus_previous != NO_NEIGHBOR:
 				dir = "prev"
 				new_focus_owner = focus_owner.get_node(focus_owner.focus_previous)
-			elif event.is_action_pressed("ui_focus_next") and focus_owner.focus_previous != NO_NEIGHBOR:
+			elif event.is_action_pressed("ui_focus_next") and focus_owner.focus_next != NO_NEIGHBOR:
 				dir = "next"
 				new_focus_owner = focus_owner.get_node(focus_owner.focus_next)
 #			elif event.is_action_pressed("ui_up") and focus_owner.focus_neighbor_top != NO_NEIGHBOR:

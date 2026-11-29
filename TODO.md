@@ -83,6 +83,7 @@
 ### 2026-11-29
 #### OFFSTREAM
 - [x] Fixed game over restart in trailer and Steam screenshot scripts
+- [x] Fixed next check in FiiishUI focus handler
 
 ### 2026-11-28
 #### OFFSTREAM
