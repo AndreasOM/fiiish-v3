@@ -84,6 +84,7 @@
 #### OFFSTREAM
 - [x] Fixed game over restart in trailer and Steam screenshot scripts
 - [x] Fixed next check in FiiishUI focus handler
+- [x] Added MAX button to maxed skills, mashing confirm no longer buys the next skill
 
 ### 2026-11-28
 #### OFFSTREAM

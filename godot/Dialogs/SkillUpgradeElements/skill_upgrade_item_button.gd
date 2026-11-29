@@ -7,6 +7,8 @@ class_name SkillUpgradeItemButton
 @export var disabledTexture: Texture;
 @export var demoDisabledTexture: Texture;
 @export var demoDisabledFocusedTexture: Texture;
+@export var maxed_texture: Texture
+@export var maxed_focused_texture: Texture
 @export var state: State = State.Disabled;
 
 signal on_pressed
@@ -19,6 +21,8 @@ enum State
 	Unlockable,
 	Disabled,
 	DemoDisabled,
+	MAXED,
+	MAXED_INACTIVE,
 }
 
 # Called when the node enters the scene tree for the first time.
@@ -36,6 +40,12 @@ func _ready() -> void:
 		State.DemoDisabled:
 			texture_normal = demoDisabledTexture
 			self.texture_focused = self.demoDisabledFocusedTexture
+		State.MAXED:
+			self.texture_normal = self.maxed_texture
+			self.texture_focused = self.maxed_focused_texture
+		State.MAXED_INACTIVE:
+			self.texture_normal = self.maxed_texture
+			self.texture_focused = null
 
 	self.focus_neighbor_left = NodePath(".")
 	self.focus_neighbor_right = NodePath(".")
@@ -83,12 +93,26 @@ func set_state_demo_disabled() -> void:
 	self.focus_mode = Control.FOCUS_ALL
 	
 
+func set_state_maxed() -> void:
+	self.state = State.MAXED
+	self.texture_normal = self.maxed_texture
+	self.texture_focused = self.maxed_focused_texture
+	self.focus_mode = Control.FOCUS_ALL
+
+func set_state_maxed_inactive() -> void:
+	self.state = State.MAXED_INACTIVE
+	self.texture_normal = self.maxed_texture
+	self.texture_focused = null
+	self.focus_mode = Control.FOCUS_NONE
+
 func _on_pressed() -> void:
 	match state:
 		State.Unlockable:
 			on_pressed.emit( _id )
 		State.DemoDisabled:
 			on_pressed.emit( _id )
+		State.MAXED:
+			self.on_pressed.emit( self._id )
 		_:
 			# just ignore
 			pass

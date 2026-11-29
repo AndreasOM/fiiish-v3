@@ -1,6 +1,8 @@
 class_name SkillUpgradeDialog
 extends FiiishDialog
 
+const MAXED_BUTTON_DURATION: float = 3.0
+
 @export var game: Game = null
 #@export var skill_point_price: int = 200
 
@@ -54,6 +56,8 @@ func _regenerate_skill_upgrade_items() -> void:
 		s.maximum = sc.get_upgrade_levels()
 		s.name = "%s" % [ sc.name ]
 		s.connect("skill_buy_triggered", _on_skill_buy_triggered )
+		s.maxed_button_pressed.connect( self._on_maxed_button_pressed )
+		s.maxed_button_expired.connect( self._on_maxed_button_expired )
 		
 		p.add_child( sui )
 
@@ -195,6 +199,10 @@ func close( duration: float) -> void:
 
 func closing() -> void:
 	super.closing()
+	for c in %SkillUpgradeItemContainer.get_children():
+		var sui = c as SkillUpgradeItem
+		if sui != null:
+			sui.deactivate_maxed_button()
 	game.save_player()
 
 func opening() -> void:
@@ -218,6 +226,9 @@ func _on_buy_skill_point_button_pressed() -> void:
 		print("Can't afford skill point")
 
 func _on_skill_buy_triggered( id: SkillIds.Id, level: int ) -> void:
+	# A popup of this dialog covers the skills, nothing below it is bought.
+	if self._dialog_manager.has_dialog( DialogIds.Id.SKILL_NOT_AFFORDABLE_DIALOG ):
+		return
 	var skill_name = SkillIds.get_name_for_id( id )
 	
 	var scm = game.get_skill_config_manager()
@@ -261,7 +272,43 @@ func _on_skill_buy_triggered( id: SkillIds.Id, level: int ) -> void:
 	game.achievement_counter_manager.set_counter( AchievementCounterIds.Id.SKILL_UPGRADES, total_skill_levels )
 	self._last_focused_skill_id = id
 	self._update_all()
+	var sui = self._get_skill_upgrade_item_for_skill_id( id )
+	if sui != null && level >= sui.maximum:
+		# Maxed: the focus rests on the maxed button for a moment before it moves on.
+		sui.activate_maxed_button( self.MAXED_BUTTON_DURATION )
+		self._update_skill_upgrade_items()
+		sui.active_button.grab_focus.call_deferred()
+		return
 	self._focus_last_focused_skill()
+
+func _on_maxed_button_pressed( id: SkillIds.Id ) -> void:
+	var sui = self._get_skill_upgrade_item_for_skill_id( id )
+	if sui == null:
+		return
+	if self._dialog_manager.has_dialog( DialogIds.Id.SKILL_NOT_AFFORDABLE_DIALOG ):
+		return
+	var d = self._dialog_manager.open_dialog( DialogIds.Id.SKILL_NOT_AFFORDABLE_DIALOG, 0.3 )
+	var cd = d as FiiishConfirmationDialog
+	cd.set_title( "Slow down..." )
+	cd.set_description( "This skill is already maxed.\nNothing left to buy here." )
+	cd.set_mode( FiiishConfirmationDialog.Mode.CONFIRM )
+	var time_left = sui.get_maxed_button_time_left()
+	cd.set_confirm_delay( time_left )
+	# The maxed button stays active for as long as the popup is there.
+	sui.hold_maxed_button()
+	var on_popup_closed = self._on_maxed_popup_closed.bind( id )
+	cd.on_closed.connect( on_popup_closed )
+
+func _on_maxed_popup_closed( _dialog: Dialog, id: SkillIds.Id ) -> void:
+	var sui = self._get_skill_upgrade_item_for_skill_id( id )
+	if sui != null:
+		sui.release_maxed_button()
+
+func _on_maxed_button_expired( id: SkillIds.Id, had_focus: bool ) -> void:
+	self._update_all()
+	if had_focus:
+		self._last_focused_skill_id = id
+		self._focus_last_focused_skill()
 
 func _get_skill_upgrade_item_for_skill_id( id: SkillIds.Id ) -> SkillUpgradeItem:
 	# var p = $FadeableCenterContainer/TextureRect/MarginContainer/HBoxContainer/ScrollContainer/RightVBoxContainer

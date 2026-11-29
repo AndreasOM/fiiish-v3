@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bilwlijmp22dx"]
+[gd_scene load_steps=10 format=3 uid="uid://bilwlijmp22dx"]
 
 [ext_resource type="Texture2D" uid="uid://cy3bhhtcvcsso" path="res://Textures/UI/SkillIcons/skill_icon_on.png" id="1_3s1tb"]
 [ext_resource type="Script" uid="uid://dt5pwlwp3jwsc" path="res://Dialogs/SkillUpgradeElements/skill_upgrade_item_button.gd" id="2_t034s"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://ccftpccd4y3cl" path="res://Textures/UI/SkillIcons/skill_icon_off_focused.png" id="4_qq1ec"]
 [ext_resource type="Texture2D" uid="uid://c5magjct0484v" path="res://Textures/UI/SkillIcons/skill_icon_demo_disabled.png" id="5_xpm7j"]
 [ext_resource type="Texture2D" uid="uid://cvuu4un17t0fv" path="res://Textures/UI/SkillIcons/skill_icon_demo_disabled_focused.png" id="7_iw2ob"]
+[ext_resource type="Texture2D" uid="uid://4cysbijc2mfr" path="res://Textures/UI/SkillIcons/skill_icon_maxed.png" id="8_maxed"]
+[ext_resource type="Texture2D" uid="uid://cugrkxpatcn4k" path="res://Textures/UI/SkillIcons/skill_icon_maxed_focused.png" id="9_maxfo"]
 
 [node name="SkillUpgradeItemButton" type="TextureButton"]
 offset_right = 64.0
@@ -19,5 +21,7 @@ unlockableFocusedTexture = ExtResource("4_qq1ec")
 disabledTexture = ExtResource("4_1uy6w")
 demoDisabledTexture = ExtResource("5_xpm7j")
 demoDisabledFocusedTexture = ExtResource("7_iw2ob")
+maxed_texture = ExtResource("8_maxed")
+maxed_focused_texture = ExtResource("9_maxfo")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

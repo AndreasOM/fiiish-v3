@@ -20,6 +20,7 @@ signal cancelled
 var _grabbed_initial_focus: bool = false
 var _cancel_texture_button: TextureButton = null
 var _confirm_texture_button: TextureButton = null
+var _confirm_delay_left: float = 0.0
 
 func _ready() -> void:
 	super._ready()
@@ -29,6 +30,12 @@ func _ready() -> void:
 	self._update_buttons()
 	if OS.get_name() != "HTML5":
 		self.description_label.connect("meta_clicked", _on_meta_clicked)
+
+func _process( delta: float ) -> void:
+	if self._confirm_delay_left > 0.0:
+		self._confirm_delay_left -= delta
+		if self._confirm_delay_left <= 0.0:
+			self._update_confirm_delay()
 
 func _on_meta_clicked(meta) -> void:
 	OS.shell_open(meta)
@@ -42,6 +49,8 @@ func cancel() -> bool:
 			cancellable = true
 		# yes, confirm only dialogs can be confirmed via cancel
 		Mode.CONFIRM:
+			if self._confirm_delay_left > 0.0:
+				return true
 			self.confirmed.emit()
 			self.close( 0.3 )
 			return true
@@ -62,6 +71,8 @@ func confirm() -> bool:
 			confirmable = false # true
 			
 	if confirmable:
+		if self._confirm_delay_left > 0.0:
+			return true
 		self.confirmed.emit()
 		self.close( 0.3 )
 		return true
@@ -74,6 +85,8 @@ func _on_cancel_button_pressed() -> void:
 
 
 func _on_confirm_button_pressed() -> void:
+	if self._confirm_delay_left > 0.0:
+		return
 	confirmed.emit()
 	close( 0.3 )
 	
@@ -82,6 +95,16 @@ func set_title( title: String) -> void:
 
 func set_description( description: String) -> void:
 	%DescriptionLabel.text = description
+
+## Makes the confirm button inactive for the given time. The dialog can not be confirmed until then.
+func set_confirm_delay( seconds: float ) -> void:
+	self._confirm_delay_left = seconds
+	self._update_confirm_delay()
+
+func _update_confirm_delay() -> void:
+	if self._confirm_texture_button == null:
+		return
+	self._confirm_texture_button.disabled = self._confirm_delay_left > 0.0
 
 func set_mode( _mode: Mode):
 	mode = _mode

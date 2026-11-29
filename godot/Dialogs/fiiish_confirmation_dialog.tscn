@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bjc34mirtiy0w"]
+[gd_scene load_steps=10 format=3 uid="uid://bjc34mirtiy0w"]
 
 [ext_resource type="Script" uid="uid://by01jraxw5v61" path="res://Dialogs/fiiish_confirmation_dialog.gd" id="1_3nvp5"]
 [ext_resource type="Script" uid="uid://0y8v6gxx5db6" path="res://Scenes/fadeable_container.gd" id="2_2c3hr"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cnbxk2ekrux0c" path="res://Textures/UI/Buttons/button_play.png" id="5_8dk8x"]
 [ext_resource type="Texture2D" uid="uid://8lsk8v1mw6ic" path="res://Textures/UI/Buttons/button_cross_focused.png" id="5_te4vn"]
 [ext_resource type="Texture2D" uid="uid://8ohxv6lr06dr" path="res://Textures/UI/Buttons/button_play_focused.png" id="7_k3hrd"]
+[ext_resource type="Texture2D" uid="uid://cl6kapi4jo6r1" path="res://Textures/UI/Buttons/button_play_disabled.png" id="8_bdis"]
 
 [node name="FiiishConfirmationDialog" type="MarginContainer"]
 z_index = 20
@@ -96,6 +97,7 @@ focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath(".")
 focus_previous = NodePath("../CancelTextureButton")
 texture_normal = ExtResource("5_8dk8x")
+texture_disabled = ExtResource("8_bdis")
 texture_focused = ExtResource("7_k3hrd")
 
 [connection signal="pressed" from="FadeableContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer/CancelTextureButton" to="." method="_on_cancel_button_pressed"]

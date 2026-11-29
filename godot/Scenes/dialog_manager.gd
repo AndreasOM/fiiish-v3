@@ -167,6 +167,10 @@ func toggle_dialog( id: DialogIds.Id, duration: float) -> void:
 		push_warning("DIALOG_MANAGER: Dialog %d not found for toggle" % id )
 
 
+## Returns true while the dialog exists, from the start of opening until it is closed.
+func has_dialog( id: DialogIds.Id ) -> bool:
+	return self._dialogs.has( id )
+
 func get_dialog( id: DialogIds.Id ) -> Dialog:
 	var dialog = _dialogs.get( id ) as Dialog
 	if dialog == null:
