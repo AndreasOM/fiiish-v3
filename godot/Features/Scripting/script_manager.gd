@@ -318,6 +318,18 @@ func wait_until_dialog_closed( id: DialogIds.Id ) -> void:
 		await self._check_wait_timeout( deadline_msec, "wait_until_dialog_closed( %d )" % [ id ] )
 		await get_tree().process_frame
 
+# Waits until `key` is pressed and then released again.
+func wait_for_key_press_and_release( key: Key ) -> void:
+	var deadline_msec = self._get_wait_deadline_msec()
+	var key_name = OS.get_keycode_string( key )
+	var wait_description = "wait_for_key_press_and_release( %s )" % [ key_name ]
+	while !Input.is_key_pressed( key ):
+		await self._check_wait_timeout( deadline_msec, wait_description )
+		await get_tree().process_frame
+	while Input.is_key_pressed( key ):
+		await self._check_wait_timeout( deadline_msec, wait_description )
+		await get_tree().process_frame
+
 func open_dialog( id: DialogIds.Id ) -> void:
 	self.dialog_manager.open_dialog( id, 0.3 )
 

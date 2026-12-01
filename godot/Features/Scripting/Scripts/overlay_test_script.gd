@@ -1,31 +1,19 @@
 class_name OverlayTestScript
 extends Node
 
-func wait_for_key_n() -> void:
-	while true:
-		if Input.is_key_pressed(KEY_N):
-			print("Got N")
-			break
-		await get_tree().process_frame
-	print("Broke N loop")
-	while true:
-		if !Input.is_key_pressed(KEY_N):
-			print("Not N")
-			break
-		await get_tree().process_frame
-	print("Broke not N loop")
-	
 func run( script_manager: ScriptManager ) -> bool:
+	# Manual test: a person looks at each overlay and steps on with N, so give them the longest timeout.
+	script_manager.set_wait_timeout( ScriptManager.MAX_WAIT_TIMEOUT_SECONDS )
 	while true:
 		await script_manager.enable_overlay( "overlay-00-title_with_markers.png", "FullRect" )
-		await wait_for_key_n()
+		await script_manager.wait_for_key_press_and_release( KEY_N )
 		script_manager.clear_overlays()
-		
+
 		await script_manager.enable_overlay( "overlay-01-explore.png", "NW" )
 		await script_manager.enable_overlay( "overlay-01-explore.png", "NE" )
 		await script_manager.enable_overlay( "overlay-01-explore.png", "SE" )
 		await script_manager.enable_overlay( "overlay-01-explore.png", "SW" )
-		await wait_for_key_n()
+		await script_manager.wait_for_key_press_and_release( KEY_N )
 		script_manager.clear_overlays()
-	
+
 	return true
