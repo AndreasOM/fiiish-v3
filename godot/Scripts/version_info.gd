@@ -1,9 +1,10 @@
 extends Node
 
 const VERSION_FILE: String = "res://Resources/version_info.txt"
+const PLATFORMS: Array[ String ] = [ "web", "linux", "windows", "macos", "ios" ]
 
 var commit = "local"
-var build = "local"
+var build_type = "local"
 var version = "v0.0.0"
 var suffix = "local"
 
@@ -19,14 +20,22 @@ func _ready() -> void:
 			continue
 		match p[ 0 ]:
 			"commit": self.commit = p[ 1 ]
-			"build": self.build = p[ 1 ]
+			"build_type": self.build_type = p[ 1 ]
 			"version": self.version = p[ 1 ]
 			"suffix": self.suffix = p[ 1 ]
 			_:
 				pass
 	
 func print() -> void:
-	print( "Version : %s" % self.version )
-	print( "Commit  : %s" % self.commit )
-	print( "Build   : %s" % self.build )
-	print( "Suffix  : %s" % self.suffix )
+	print( "Version    : %s" % [ self.version ] )
+	print( "Commit     : %s" % [ self.commit ] )
+	print( "Build type : %s" % [ self.build_type ] )
+	print( "Suffix     : %s" % [ self.suffix ] )
+
+# Returns the build type without its leading platform, e.g. "classic" for "macos-classic".
+func build_type_without_platform() -> String:
+	var parts = self.build_type.split( "-" )
+	if !PLATFORMS.has( parts[ 0 ] ):
+		return self.build_type
+	parts.remove_at( 0 )
+	return "-".join( parts )

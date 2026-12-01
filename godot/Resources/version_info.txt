@@ -1,4 +1,4 @@
 commit=local
-build=local
+build_type=local
 version=v?.?.?
 suffix=local

@@ -85,6 +85,7 @@
 - [x] Moved PerformanceMonitor out of the game to experiments/performance_tracking
 - [x] Renamed PascalCase value constants to CONSTANT_CASE
 - [x] Fixed OverlayTest script never ending headless
+- [x] Removed platform from build shown in settings
 
 ### 2026-11-29
 #### OFFSTREAM

@@ -40,7 +40,8 @@ func _ready() -> void:
 	%SettingsTitleRichTextLabel.text = versionString
 	
 	desc = desc.replace( "[commit]", VersionInfo.commit )
-	desc = desc.replace( "[build]", VersionInfo.build )
+	var build = VersionInfo.build_type_without_platform()
+	desc = desc.replace( "[build]", build )
 	desc = desc.replace( "[version]", VersionInfo.version )
 	desc = desc.replace( "[suffix]", VersionInfo.suffix )
 	self.settings_info_rich_text_label.text = desc
