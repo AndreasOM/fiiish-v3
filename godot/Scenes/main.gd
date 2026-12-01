@@ -3,11 +3,11 @@ extends Control
 @onready var kids_mode_overlay: MarginContainer = %KidsModeOverlay
 @onready var script_manager: ScriptManager = %ScriptManager
 
-const MarketingScreenshotScript = "res://Features/Scripting/Scripts/marketing_screenshot_script.gd"
-const MarketingTrailerScript = "res://Features/Scripting/Scripts/marketing_trailer_script.gd"
-const SteamScreenshotScript = "res://Features/Scripting/Scripts/steam_screenshot_script.gd"
-const OverlayTestScript = "res://Features/Scripting/Scripts/overlay_test_script.gd"
-const ZoneSelectionTestScript = "res://Features/Scripting/Scripts/zone_selection_test_script.gd"
+const MARKETING_SCREENSHOT_SCRIPT = "res://Features/Scripting/Scripts/marketing_screenshot_script.gd"
+const MARKETING_TRAILER_SCRIPT = "res://Features/Scripting/Scripts/marketing_trailer_script.gd"
+const STEAM_SCREENSHOT_SCRIPT = "res://Features/Scripting/Scripts/steam_screenshot_script.gd"
+const OVERLAY_TEST_SCRIPT = "res://Features/Scripting/Scripts/overlay_test_script.gd"
+const ZONE_SELECTION_TEST_SCRIPT = "res://Features/Scripting/Scripts/zone_selection_test_script.gd"
 const SKILL_DIALOG_TEST_SCRIPT = "res://Features/Scripting/Scripts/skill_dialog_test_script.gd"
 
 @onready var achievement_config_manager: AchievementConfigManager = %AchievementConfigManager
@@ -400,15 +400,15 @@ func _handle_script( s: String ) -> void:
 	var script = null
 	match s:
 		"MarketingScreenshots":
-			script = load(MarketingScreenshotScript)
+			script = load(MARKETING_SCREENSHOT_SCRIPT)
 		"MarketingTrailer":
-			script = load(MarketingTrailerScript)
+			script = load(MARKETING_TRAILER_SCRIPT)
 		"SteamScreenshots":
-			script = load(SteamScreenshotScript)
+			script = load(STEAM_SCREENSHOT_SCRIPT)
 		"OverlayTest":
-			script = load(OverlayTestScript)
+			script = load(OVERLAY_TEST_SCRIPT)
 		"ZoneSelectionTest":
-			script = load(ZoneSelectionTestScript)
+			script = load(ZONE_SELECTION_TEST_SCRIPT)
 		"SkillDialogTest":
 			script = load( self.SKILL_DIALOG_TEST_SCRIPT )
 		_:

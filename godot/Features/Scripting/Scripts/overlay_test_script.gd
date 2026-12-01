@@ -1,6 +1,5 @@
 class_name OverlayTestScript
 extends Node
-const OverlayFolder = "res://Textures/Overlays/"
 
 func wait_for_key_n() -> void:
 	while true:

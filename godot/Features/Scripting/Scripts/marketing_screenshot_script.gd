@@ -1,6 +1,6 @@
 class_name MarketingScreenshotScript
 extends Node
-const OverlayFolder = "res://Textures/Overlays/"
+
 func run( script_manager: ScriptManager ) -> bool:
 	print("MarketingScreenshotScript - run()")
 	script_manager.use_throwaway_player( ScriptManager.ThrowawayPlayerStart.COPY_OF_CURRENT )
@@ -8,7 +8,7 @@ func run( script_manager: ScriptManager ) -> bool:
 
 	DirAccess.make_dir_recursive_absolute("user://screenshots/")
 
-	const ScreenSizes = [
+	const SCREEN_SIZES = [
 		#Vector2i( 2778, 1284 ), # iPhone 6.5"
 		Vector2i( 2732, 2048 ), # iPad 13"
 		#Vector2i( 2868*0.5, 1320*0.5 ), # iPhone 6.9" *0.5
@@ -20,7 +20,7 @@ func run( script_manager: ScriptManager ) -> bool:
 	
 	script_manager.disable_autopause_on_focus_lost()
 	
-	for ss in ScreenSizes:
+	for ss in SCREEN_SIZES:
 		print("MarketingScreenshotScript - screen size: ", ss)
 		script_manager.set_screenshot_prefix("user://screenshots/fiiish-v3-marketing-%dx%d" % [ ss.x, ss.y ])
 		get_window().size = ss

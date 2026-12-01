@@ -4,7 +4,7 @@ extends Node
 @onready var game: Game = %Game
 @onready var dialog_manager: DialogManager = %DialogManager
 
-const OverlayFolder = "res://Textures/Overlays"
+const OVERLAY_FOLDER = "res://Textures/Overlays"
 const THROWAWAY_PLAYER_SUFFIX: String = "_script"
 
 # How the throwaway player starts: as a new player, or as a copy of the game's current player.
@@ -243,7 +243,7 @@ func enable_overlay( imagefile: String, direction: String ) -> int:
 #	if self._overlay != null:
 #		self._overlay.queue_free()
 
-	var p = "%s/%s" % [ OverlayFolder, imagefile ]
+	var p = "%s/%s" % [ OVERLAY_FOLDER, imagefile ]
 	if !FileAccess.file_exists( p ):
 		push_warning( "Overlay %s not found, skipping it. Overlays are not part of exported builds." % [ p ] )
 		return 0

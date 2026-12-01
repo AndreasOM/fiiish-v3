@@ -1,6 +1,6 @@
 class_name MarketingTrailerScript
 extends Node
-const OverlayFolder = "res://Textures/Overlays/"
+
 func run( script_manager: ScriptManager ) -> bool:
 	print("SteamScreenshotScript - run()")
 	script_manager.use_throwaway_player( ScriptManager.ThrowawayPlayerStart.COPY_OF_CURRENT )
@@ -8,7 +8,7 @@ func run( script_manager: ScriptManager ) -> bool:
 
 	DirAccess.make_dir_recursive_absolute("user://screenshots/")
 
-	const ScreenSizes = [
+	const SCREEN_SIZES = [
 		# Vector2i( 0.5*1920, 0.5*1080 ),
 		#Vector2i( 2*1920, 2*1080 ),# /*+ 53),
 		#Vector2i( 1920, 1080 ),
@@ -16,7 +16,7 @@ func run( script_manager: ScriptManager ) -> bool:
 		#Vector2i( 0.25*1920, 0.25*1080 ),
 	]
 	
-	for ss in ScreenSizes:
+	for ss in SCREEN_SIZES:
 		print("MarketingTrailerScript - screen size: ", ss)
 		script_manager.set_screenshot_prefix("user://screenshots/fiiish-classic-trailer-%dx%d" % [ ss.x, ss.y ])
 		get_window().size = ss

@@ -83,6 +83,7 @@
 ### 2026-12-01
 #### OFFSTREAM
 - [x] Moved PerformanceMonitor out of the game to experiments/performance_tracking
+- [x] Renamed PascalCase value constants to CONSTANT_CASE
 
 ### 2026-11-29
 #### OFFSTREAM

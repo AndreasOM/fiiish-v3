@@ -3,7 +3,7 @@ extends Node
 
 #const NON_STEAM_OS: Array[ String ] = ["iOS","Android","Web","macOS"]
 const NON_STEAM_OS: Array[ String ] = ["iOS","Android","Web"]
-const SteamWrapperInner = "res://Features/Steam/steam_wrapper_inner.gd"
+const STEAM_WRAPPER_INNER = "res://Features/Steam/steam_wrapper_inner.gd"
 
 var _inner: Variant = null
 
@@ -20,7 +20,7 @@ func _ready() -> void:
 	if self.NON_STEAM_OS.has( os ):
 		return
 		
-	var s = load(SteamWrapperInner)
+	var s = load(STEAM_WRAPPER_INNER)
 	var n = Node.new()
 	n.set_script(s)
 	
