@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-01
+#### OFFSTREAM
+- [x] Moved PerformanceMonitor out of the game to experiments/performance_tracking
+
 ### 2026-11-29
 #### OFFSTREAM
 - [x] Fixed game over restart in trailer and Steam screenshot scripts

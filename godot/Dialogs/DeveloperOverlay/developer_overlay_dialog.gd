@@ -4,22 +4,11 @@ extends FiiishDialog
 @onready var debug_rich_text_label: RichTextLabel = %DebugRichTextLabel
 @onready var buttons_rich_text_label: RichTextLabel = %ButtonsRichTextLabel
 @onready var entity_stats_rich_text_label: RichTextLabel = %EntityStatsRichTextLabel
-@onready var performance_stats_rich_text_label: RichTextLabel = %PerformanceStatsRichTextLabel
-@onready var performance_waterfall_view_control: PerformanceMonitor_ViewControl = %PerformanceWaterfallViewControl
 
 var _debug_lines: Array[ String ] = []
 var _buttons: Dictionary[ String, bool ] = {}
 
-const PERF_STATS_UPDATE_INTERVAL = 60
-var _perf_stats_frame_counter: int = 0
-
-const WATERFALL_UPDATE_INTERVAL = 60
-var _waterfall_frame_counter: int = 0
-
 func _ready() -> void:
-	# Exclude this dialog from performance tracking (it measures itself)
-#	PerformanceMonitor.add_waterfall_deny_node(self)
-
 	Events.developer_message.connect( _on_developer_message )
 	
 
@@ -59,8 +48,6 @@ func _update_debug() -> void:
 
 func _process(_delta: float) -> void:
 	_update_entity_stats()
-	_update_performance_stats()
-	_update_performance_waterfall()
 
 func _update_entity_stats() -> void:
 	if self.entity_stats_rich_text_label == null:
@@ -78,43 +65,3 @@ func _update_entity_stats() -> void:
 	var stats_dict = stats.to_dict()
 	if !stats_dict.is_empty():
 		self.entity_stats_rich_text_label.text = str(stats)
-
-func _update_performance_stats() -> void:
-	if self.performance_stats_rich_text_label == null:
-		return
-
-	self._perf_stats_frame_counter += 1
-	if self._perf_stats_frame_counter < PERF_STATS_UPDATE_INTERVAL:
-		return
-
-	self._perf_stats_frame_counter = 0
-
-	var _pa = PerformanceArea.new("DeveloperOverlay/UpdatePerfStats")
-
-	var all_stats = PerformanceMonitor.get_all_stats()
-	if all_stats.is_empty():
-		return
-
-	var area_names = PerformanceMonitor.get_all_area_names()
-	area_names.sort()
-
-	var lines: Array[String] = []
-	for area_name in area_names:
-		var stats = all_stats[area_name]
-		if stats != null:
-			lines.push_back(str(stats))
-
-	self.performance_stats_rich_text_label.text = "\n".join(lines)
-
-func _update_performance_waterfall() -> void:
-	if self.performance_waterfall_view_control == null:
-		return
-
-	self._waterfall_frame_counter += 1
-	if self._waterfall_frame_counter < WATERFALL_UPDATE_INTERVAL:
-		return
-
-	self._waterfall_frame_counter = 0
-
-	var _pa = PerformanceArea.new("DeveloperOverlay/UpdateWaterfall")
-	self.performance_waterfall_view_control.update_display()

@@ -160,8 +160,6 @@ func spawn_new_zone_layer_object( nzlo: NewZoneLayerObject, spawn_offset: float 
 # Makes the zone the current one and spawns its objects. Counts it in the zone history, and with
 # add_to_recent also adds its name to the player's recent zones (the ones the picker avoids), except in the zone editor.
 func _spawn_zone_internal( zone: NewZone, spawn_offset: float, add_to_recent: bool ) -> bool:
-	var _pa = PerformanceArea.new("ZoneSpawning")
-
 	self.current_zone_progress = 0.0
 	self._current_zone = zone
 	Events.broadcast_zone_changed( zone )
