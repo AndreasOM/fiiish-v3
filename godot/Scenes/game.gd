@@ -56,6 +56,9 @@ signal state_changed( state: Game.State )
 @export var soundManager: SoundManager = null
 
 var _player: Player = Player.new()
+
+# Why the current run does not count for the leaderboards. Empty for an honest run.
+var _run_taints: Array[ RunTaintIds.Id ] = []
 var _settings: Settings = Settings.new()
 
 var _skill_config_manager: SkillConfigManager = SkillConfigManager.new()
@@ -92,6 +95,7 @@ func _ready() -> void:
 	Events.broadcast_player_changed( self._player )
 			
 	Events.cheats_changed.connect( _on_cheats_changed )
+	Events.zone_changed.connect( _on_zone_changed )
 	self._on_cheats_changed()
 	self.fish_manager.last_fish_killed.connect( _on_last_fish_killed )
 	self.fish_manager.all_fish_dead.connect( _on_all_fish_dead )
@@ -101,6 +105,33 @@ func _ready() -> void:
 func _on_cheats_changed() -> void:
 	var invicible = self._player.is_cheat_enabled(	CheatIds.Id.INVINCIBLE )
 	%GameManager.set_invincible( invicible )
+	if invicible:
+		self._taint_run( RunTaintIds.Id.CHEAT )
+
+func _on_zone_changed( zone: NewZone ) -> void:
+	var zone_config_manager = self.game_manager.get_zone_config_manager()
+	if zone_config_manager.is_user_zone( zone ):
+		self._taint_run( RunTaintIds.Id.USER_ZONE )
+
+# Marks the current run as not counting for the leaderboards. Stays until the next run starts.
+func _taint_run( id: RunTaintIds.Id ) -> void:
+	if self._run_taints.has( id ):
+		return
+	self._run_taints.push_back( id )
+	var taint_name = RunTaintIds.get_name_for_id( id )
+	print( "Game: run tainted: %s" % [ taint_name ] )
+
+# Forgets the taints of the last run and adds the ones that already hold when a run starts.
+func _reset_run_taints() -> void:
+	self._run_taints.clear()
+	if self._player.is_cheat_enabled( CheatIds.Id.INVINCIBLE ):
+		self._taint_run( RunTaintIds.Id.CHEAT )
+
+func is_run_tainted() -> bool:
+	return !self._run_taints.is_empty()
+
+func get_run_taints() -> Array[ RunTaintIds.Id ]:
+	return self._run_taints
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -173,6 +204,7 @@ func _on_debug_ui_zoom_changed( value: float ) -> void:
 	%GameNode2D.scale.y = value
 
 func _on_debug_ui_goto_next_zone() -> void:
+	self._taint_run( RunTaintIds.Id.ZONE_SKIP )
 	%GameManager.goto_next_zone()
 
 
@@ -194,6 +226,7 @@ func _goto_state_initial() -> void:
 	self._set_state( Game.State.INITIAL )
 
 func _goto_state_swimming() -> void:
+	self._reset_run_taints()
 	self._set_state( Game.State.SWIMMING )
 	self.fish_manager.start_swimming()
 	var pc = self._player.increase_play_count()
@@ -288,6 +321,14 @@ func _credit_last_swim() -> void:
 	
 	self.sync_achievements_with_player( _player )
 	
+	if self.is_run_tainted():
+		var taint_names = self._run_taints.map( RunTaintIds.get_name_for_id )
+		var taint_list = ", ".join( taint_names )
+		print( "Game: run is tainted (%s), not entered into the leaderboards" % [ taint_list ] )
+		self._player.clear_first_ranks_on_last_leaderboard_update()
+		self._player.save()
+		return
+
 	var first_ranks = _player.update_leaderboards( coins, distance )
 	_player.save();
 	
@@ -475,6 +516,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			Game.State.SWIMMING:
 				if event.is_action_pressed("Dev_Swim_JumpToNextZone"):
 					if Platform.is_developer():
+						self._taint_run( RunTaintIds.Id.ZONE_SKIP )
 						self.game_manager.jump_to_next_zone()
 			_:
 				pass

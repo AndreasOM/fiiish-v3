@@ -7,6 +7,11 @@ var _next_zones: Array[ int ] = []
 
 var _zone_filenames_to_zones: Dictionary[ String, int ] = {}
 
+# Prefix each zone was loaded with, same order as _zones.
+var _zone_prefixes: Array[ String ] = []
+
+const USER_ZONE_PREFIX: String = "user-"
+
 ## Print every candidate and the picked zone in pick_next_zone(). Very noisy, off by default.
 var verbose_picking: bool = false
 
@@ -31,6 +36,7 @@ func load_zones_from_folder( folder: String, prefix: String = "" ) -> void:
 		var zone_name = "%s%s" % [ prefix, zn ]
 		self._zone_filenames_to_zones[ zone_name ] = self._zones.size()
 		self._zones.push_back( z )
+		self._zone_prefixes.push_back( prefix )
 
 func reload_zone( folder: String, filename: String, prefix: String = "" ) -> void:
 	if prefix != "":
@@ -45,9 +51,17 @@ func reload_zone( folder: String, filename: String, prefix: String = "" ) -> voi
 	if i < 0:
 		self._zone_filenames_to_zones[ zone_name ] = self._zones.size()
 		self._zones.push_back( z )
+		self._zone_prefixes.push_back( prefix )
 	else:
 		self._zones[ i ] = z
 	
+# Tells whether the zone was loaded from the user folder.
+func is_user_zone( zone: NewZone ) -> bool:
+	var i = self._zones.find( zone )
+	if i < 0:
+		return false
+	return self._zone_prefixes[ i ] == USER_ZONE_PREFIX
+
 func zone_count() -> int:
 	return self._zones.size()
 	

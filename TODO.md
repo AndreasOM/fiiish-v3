@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-04
+#### OFFSTREAM
+- [x] Omitted cheated and user zone runs from leaderboards
+
 ### 2026-12-01
 #### OFFSTREAM
 - [x] Moved PerformanceMonitor out of the game to experiments/performance_tracking

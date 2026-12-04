@@ -491,6 +491,10 @@ func update_leaderboards( new_coins: int, distance: int ) -> Array[ LeaderboardT
 	self._first_ranks_on_last_leaderboard_update = first_ranks
 	return first_ranks
 
+# Forgets the first ranks of the last leaderboard update, for a run that takes no part in the leaderboards.
+func clear_first_ranks_on_last_leaderboard_update() -> void:
+	self._first_ranks_on_last_leaderboard_update = []
+
 func get_first_ranks_on_last_leaderboard_update() -> Array[ LeaderboardTypes.Type ]:
 	return self._first_ranks_on_last_leaderboard_update
 
