@@ -83,6 +83,7 @@
 ### 2026-12-04
 #### OFFSTREAM
 - [x] Omitted cheated and user zone runs from leaderboards
+- [x] Fixed player save overwriting file after failed serializing
 
 ### 2026-12-01
 #### OFFSTREAM

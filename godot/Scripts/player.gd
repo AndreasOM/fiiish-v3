@@ -165,13 +165,14 @@ func reset_local_leaderboards() -> void:
 func save_with_suffix( suffix: String ) -> void:
 	var p = get_save_path( suffix )
 	print("Saving player to %s" % p)
-	var s = Serializer.new()
-	var serialized = serialize( s )
-	if !serialized:
-		push_warning("Failed serializing player");
-	
 	self._load_suffix = suffix
-	if s.save_file(p) && serialized:
+	var s = Serializer.new()
+	var serialized = self.serialize( s )
+	if !serialized:
+		push_warning( "Failed serializing player, save file left untouched" )
+		return
+
+	if s.save_file( p ):
 		self._is_dirty = false
 	else:
 		push_warning( "Failed saving player to %s" % [ p ] )
