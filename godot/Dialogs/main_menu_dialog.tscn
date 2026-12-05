@@ -9,12 +9,12 @@ resource_name = "FadeIn"
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:offset_top")
+tracks/0/path = NodePath(".:offset_transform_position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 2, 2),
-"points": PackedFloat32Array(-2160, -0.25, 0, 0.25, 0, 219.242, -0.127778, -276, 0.0388889, 84, 0, -0.1, 5.18551, 0, 0),
+"points": PackedFloat32Array(-1080, -0.25, 0, 0.25, 0, 109.621, -0.127778, -138, 0.0388889, 42, 0, -0.1, 2.592755, 0, 0),
 "times": PackedFloat32Array(0, 0.766667, 1)
 }
 tracks/1/type = "bezier"
@@ -34,12 +34,12 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:offset_top")
+tracks/0/path = NodePath(".:offset_transform_position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-2160, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(-1080, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/1/type = "bezier"
@@ -65,11 +65,11 @@ modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -2160.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -1080)
+offset_transform_visual_only = false
 script = ExtResource("1_otu7v")
 fade_duration = 0.66
 
