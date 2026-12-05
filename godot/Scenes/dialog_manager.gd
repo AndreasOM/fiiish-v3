@@ -1,8 +1,9 @@
-extends Control
+extends Node
 class_name DialogManager
 
 @export var game: Game = null
-@export var front_dialogs: Control = null
+@export var dialog_container: MarginContainer = null
+@export var front_dialogs: MarginContainer = null
 
 @export var steam_leaderboard_manager: SteamLeaderboardManager = null
 
@@ -33,7 +34,7 @@ func _instantiate_dialog( id: DialogIds.Id ) -> Dialog:
 	# dialog.override_z_index( 0 )
 	var z = dialog.z_index
 	if z < 99:
-		self.add_child( dialog )
+		self.dialog_container.add_child( dialog )
 	else:
 		if self.front_dialogs != null:
 			self.front_dialogs.add_child( dialog )
@@ -53,7 +54,7 @@ func _ready() -> void:
 	Events.zone_edit_enabled.connect( _on_zone_edit_enabled )
 	Events.zone_edit_disabled.connect( _on_zone_edit_disabled )
 	
-	for c in self.get_children():
+	for c in self.dialog_container.get_children():
 		var dialog = c as Dialog
 		if dialog != null:
 			if dialog.has_method( "set_game" ):
@@ -82,7 +83,7 @@ func _input(event: InputEvent) -> void:
 func _get_dialogs_front_to_back() -> Array[ Dialog ]:
 	var dialogs: Array[ Dialog ] = []
 
-	for c in self.get_children():
+	for c in self.dialog_container.get_children():
 		var d = c as Dialog
 		if d == null:
 			continue
@@ -99,7 +100,7 @@ func _get_dialogs_front_to_back() -> Array[ Dialog ]:
 	
 func _get_last_dialog() -> Dialog:
 	var last = null
-	for c in self.get_children():
+	for c in self.dialog_container.get_children():
 		var d = c as Dialog
 		if d == null:
 			continue
@@ -121,8 +122,8 @@ func on_dialog_closed( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_closed %s" % dialog.name )
 	dialog.visible = false
 	var parent = dialog.get_parent_control()
-	if parent == self:
-		self.remove_child( dialog )
+	if parent == self.dialog_container:
+		self.dialog_container.remove_child( dialog )
 	elif parent == self.front_dialogs:
 		self.front_dialogs.remove_child( dialog )
 	else:

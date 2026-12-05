@@ -262,8 +262,17 @@ offset_right = -1482.0
 size_flags_vertical = 10
 game = NodePath("../../Game")
 
-[node name="DialogManager" type="Control" parent="UI" unique_id=15202177 node_paths=PackedStringArray("game", "front_dialogs", "steam_leaderboard_manager")]
+[node name="DialogManager" type="Node" parent="UI" unique_id=15202177 node_paths=PackedStringArray("game", "dialog_container", "front_dialogs", "steam_leaderboard_manager")]
 unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("25_xncef")
+game = NodePath("../../Game")
+dialog_container = NodePath("../Dialogs")
+front_dialogs = NodePath("../FrontDialogs")
+steam_leaderboard_manager = NodePath("../../Managers/SteamLeaderboardManager")
+metadata/_custom_type_script = "uid://cqwuj517kfsic"
+
+[node name="Dialogs" type="MarginContainer" parent="UI" unique_id=1482093375]
 process_mode = 3
 z_index = 10
 layout_mode = 3
@@ -273,43 +282,38 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("25_xncef")
-game = NodePath("../../Game")
-front_dialogs = NodePath("../FrontDialogs")
-steam_leaderboard_manager = NodePath("../../Managers/SteamLeaderboardManager")
-metadata/_custom_type_script = "uid://cqwuj517kfsic"
 
-[node name="LeaderboardDialogHardCoded" parent="UI/DialogManager" unique_id=1140848427 instance=ExtResource("14_h1bgf")]
+[node name="LeaderboardDialogHardCoded" parent="UI/Dialogs" unique_id=1140848427 instance=ExtResource("14_h1bgf")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="ZoneSelectDialogHardCoded" parent="UI/DialogManager" unique_id=71012161 instance=ExtResource("16_fevyy")]
+[node name="ZoneSelectDialogHardCoded" parent="UI/Dialogs" unique_id=71012161 instance=ExtResource("16_fevyy")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="ZoneEditorToolsDialogHardCoded" parent="UI/DialogManager" unique_id=301465522 instance=ExtResource("17_hibaj")]
+[node name="ZoneEditorToolsDialogHardCoded" parent="UI/Dialogs" unique_id=301465522 instance=ExtResource("17_hibaj")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="ZonePropertyDialogHardCoded" parent="UI/DialogManager" unique_id=1243025794 instance=ExtResource("17_pdsj5")]
+[node name="ZonePropertyDialogHardCoded" parent="UI/Dialogs" unique_id=1243025794 instance=ExtResource("17_pdsj5")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="AchievementDialogHardCoded" parent="UI/DialogManager" unique_id=622578903 instance=ExtResource("17_ee4r6")]
+[node name="AchievementDialogHardCoded" parent="UI/Dialogs" unique_id=622578903 instance=ExtResource("17_ee4r6")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="ToastDialogHardCoded" parent="UI/DialogManager" unique_id=1838392479 instance=ExtResource("18_pdsj5")]
+[node name="ToastDialogHardCoded" parent="UI/Dialogs" unique_id=1838392479 instance=ExtResource("18_pdsj5")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="DeveloperDialogHardCoded" parent="UI/DialogManager" unique_id=220066631 instance=ExtResource("19_ee4r6")]
+[node name="DeveloperDialogHardCoded" parent="UI/Dialogs" unique_id=220066631 instance=ExtResource("19_ee4r6")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
-[node name="KidsModeEnableDialog" parent="UI/DialogManager" unique_id=234277139 instance=ExtResource("20_gt3je")]
+[node name="KidsModeEnableDialog" parent="UI/Dialogs" unique_id=234277139 instance=ExtResource("20_gt3je")]
 visible = false
-layout_mode = 1
+layout_mode = 2
 
 [node name="PauseOverlay" type="Control" parent="UI" unique_id=1171227265]
 process_mode = 3
@@ -349,7 +353,7 @@ mouse_filter = 2
 texture = ExtResource("10_ee4r6")
 stretch_mode = 6
 
-[node name="FrontDialogs" type="Control" parent="UI" unique_id=339612828]
+[node name="FrontDialogs" type="MarginContainer" parent="UI" unique_id=339612828]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
