@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dm2ddgnytoha6" path="res://Dialogs/MiniMap/mini_map_sub_viewport_container.tscn" id="3_rj50v"]
 
 [node name="MiniMapDialog" type="MarginContainer"]
+custom_minimum_size = Vector2(920, 228)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -12,6 +13,8 @@ offset_left = -460.0
 offset_right = 460.0
 offset_bottom = 228.0
 grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 mouse_filter = 2
 script = ExtResource("1_0qp1s")
 
