@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-06
+#### OFFSTREAM
+- [x] Fixed out of bounds errors when removing leaderboard entries
+
 ### 2026-12-04
 #### OFFSTREAM
 - [x] Omitted cheated and user zone runs from leaderboards

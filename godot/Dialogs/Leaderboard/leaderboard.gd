@@ -63,15 +63,12 @@ func replace_entry( participant: String, score: int ) -> int:
 	return self.add_entry( participant, score )
 
 func remove_entry( participant: String ) -> void:
-	for i in range( 0, self._entries.size() ):
-		var e = self._entries.get_entry( i )
-		if e == null:
-			continue
-		var e2 = e as LeaderboardEntry
-		if e2 == null:
-			continue
-		if e2.participant() == participant:
-			self._entries.remove_at( i )
+	var keep: Callable = func( e: Variant ) -> bool:
+		var entry: LeaderboardEntry = e as LeaderboardEntry
+		if entry == null:
+			return true
+		return entry.participant() != participant
+	self._entries.retain( keep )
 			
 func add_entry( participant: String, score: int ) -> int:
 	var ne = LeaderboardEntry.new( participant, score )
