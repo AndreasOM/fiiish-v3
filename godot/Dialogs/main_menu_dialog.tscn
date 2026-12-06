@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ce5wjojgn8rrg"]
+[gd_scene format=3 uid="uid://ce5wjojgn8rrg"]
 
 [ext_resource type="Script" uid="uid://dwejhqhcnwn2b" path="res://Dialogs/main_menu_dialog.gd" id="1_otu7v"]
 [ext_resource type="Script" uid="uid://c7r2stxdangf5" path="res://omg-lib/omg_canvas_item_alpha_fader.gd" id="2_otu7v"]
@@ -60,7 +60,7 @@ _data = {
 &"RESET": SubResource("Animation_ce5h4")
 }
 
-[node name="MainMenuDialog" type="MarginContainer"]
+[node name="MainMenuDialog" type="MarginContainer" unique_id=1180949763]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,62 +73,60 @@ offset_transform_visual_only = false
 script = ExtResource("1_otu7v")
 fade_duration = 0.66
 
-[node name="Fader" type="Node" parent="."]
+[node name="Fader" type="Node" parent="." unique_id=885302495]
 script = ExtResource("2_otu7v")
 metadata/_custom_type_script = "uid://c7r2stxdangf5"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1048403723]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_gxp64")
-}
+libraries/ = SubResource("AnimationLibrary_gxp64")
 
-[node name="MainMenuFadeableContainer" type="CenterContainer" parent="."]
+[node name="MainMenuFadeableContainer" type="CenterContainer" parent="." unique_id=1409884687]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuFadeableContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuFadeableContainer" unique_id=76802121]
 layout_mode = 2
 mouse_filter = 0
 
-[node name="LeaderBoard" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="LeaderBoard" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=900017554 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 layout_mode = 2
 id = 1
 label = "Leaderboard"
 
-[node name="Achievements" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="Achievements" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=302151762 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 layout_mode = 2
 id = 6
 label = "Achievements"
 
-[node name="GameMode" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="GameMode" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=2061626435 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 layout_mode = 2
 id = 1
 label = "Game Mode: Classic"
 
-[node name="ZoneEditor" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="ZoneEditor" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=940074272 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 layout_mode = 2
 id = 1
 label = "Zone Editor"
 
-[node name="Credits" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="Credits" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=2120964609 instance=ExtResource("3_otu7v")]
 layout_mode = 2
 id = 1
 label = "Credits"
 
-[node name="AboutDemo" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="AboutDemo" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=1527371464 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 layout_mode = 2
 id = 7
 state = 1
 label = "About Demo"
 
-[node name="Developer" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="Developer" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=1136154044 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -136,7 +134,7 @@ id = 8
 state = 0
 label = "!Developer!"
 
-[node name="Quit" parent="MainMenuFadeableContainer/VBoxContainer" instance=ExtResource("3_otu7v")]
+[node name="Quit" parent="MainMenuFadeableContainer/VBoxContainer" unique_id=973031478 instance=ExtResource("3_otu7v")]
 unique_name_in_owner = true
 layout_mode = 2
 id = 5
