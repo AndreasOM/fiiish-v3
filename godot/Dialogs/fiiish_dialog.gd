@@ -45,10 +45,4 @@ func fade_out(duration: float) -> void:
 		self.closing()
 		self.modulate.a = 0.0
 		self.closed()
-
-func toggle(duration: float) -> void:
-	if _fader != null:
-		_fader.toggle(duration)
-	else:
-		push_warning("Toggle without fade for %s" % self.name )
 	
