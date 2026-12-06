@@ -84,6 +84,7 @@
 #### OFFSTREAM
 - [x] Fixed out of bounds errors when removing leaderboard entries
 - [x] Switched dialogs and dialog manager to the omg-lib classes
+- [x] Freed removed leaderboard rows
 
 ### 2026-12-04
 #### OFFSTREAM

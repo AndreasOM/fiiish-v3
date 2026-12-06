@@ -28,6 +28,7 @@ func _update_particles() -> void:
 func _clear_existing_entries() -> void:
 	for c in %Entries.get_children():
 		%Entries.remove_child(c)
+		c.queue_free()
 	
 func set_leaderboard( leaderboard: Leaderboard, score_formatter: Callable = Callable() ) -> void:
 	match leaderboard.type():
