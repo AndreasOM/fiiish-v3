@@ -33,6 +33,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_ltbb1")
+layer = 1
 descriptionFile = "res://Resources/description.txt"
 descriptionDemoFile = "res://Resources/description_demo.txt"
 descriptionClassicFile = "res://Resources/description_classic.txt"

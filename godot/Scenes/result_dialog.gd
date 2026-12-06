@@ -66,7 +66,7 @@ func _set_animation_step( step: AnimationStep ) -> void:
 	
 func _ready() -> void:
 	super._ready()
-	self._id = DialogIds.Id.RESULT_DIALOG
+	self.id = DialogIds.Id.RESULT_DIALOG
 	coinsResultRow.clear()
 	distanceResultRow.clear()
 	bestDistanceResultRow.clear()
