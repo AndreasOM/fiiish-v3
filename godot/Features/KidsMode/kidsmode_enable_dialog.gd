@@ -36,6 +36,10 @@ func _ready() -> void:
 func _on_meta_clicked(meta) -> void:
 	OS.shell_open(meta)
 
+# Refuses to be closed when all dialogs are asked to close, the dialog waits for an answer.
+func get_auto_close() -> Dialog.AutoClose:
+	return Dialog.AutoClose.REFUSE
+
 func cancel() -> bool:
 	self.close( 0.3 )
 	return true

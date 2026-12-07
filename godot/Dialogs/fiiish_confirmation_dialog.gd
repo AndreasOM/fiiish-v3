@@ -40,6 +40,20 @@ func _process( delta: float ) -> void:
 func _on_meta_clicked(meta) -> void:
 	OS.shell_open(meta)
 
+# Refuses to be closed with all dialogs while it asks a question, lets itself be closed otherwise.
+func get_auto_close() -> Dialog.AutoClose:
+	match self.mode:
+		Mode.CANCEL_CONFIRM:
+			return Dialog.AutoClose.REFUSE
+		Mode.CANCEL:
+			return Dialog.AutoClose.CLOSE
+		Mode.CONFIRM:
+			return Dialog.AutoClose.CLOSE
+		Mode.NONE:
+			return Dialog.AutoClose.CLOSE
+		_:
+			return Dialog.AutoClose.REFUSE
+
 func cancel() -> bool:
 	var cancellable = false
 	match self.mode:

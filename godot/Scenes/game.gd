@@ -511,6 +511,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					return
 			Game.State.GAME_OVER:
 				if event.is_action_pressed("Menu_GotoSwim"): #:TODO-INPUT:
+					var dialogs_closed: bool = %DialogManager.auto_close_dialogs( 0.3 )
+					if !dialogs_closed:
+						return
 					self._goto_state_preparing_for_start()
 					return
 			Game.State.SWIMMING:

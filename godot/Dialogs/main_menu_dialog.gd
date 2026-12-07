@@ -38,6 +38,10 @@ func _update_entries() -> void:
 	if Platform.is_developer():
 		self.developer.state = MainMenuEntry.State.ENABLED
 		
+# Lets the dialog be closed when all dialogs are asked to close.
+func get_auto_close() -> Dialog.AutoClose:
+	return Dialog.AutoClose.CLOSE
+
 func cancel() -> bool:
 	self.close( 0.3 )
 	return true

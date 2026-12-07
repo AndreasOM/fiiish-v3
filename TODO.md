@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-07
+#### OFFSTREAM
+- [x] Blocked restart while a question dialog is open
+
 ### 2026-12-06
 #### OFFSTREAM
 - [x] Fixed out of bounds errors when removing leaderboard entries

@@ -189,6 +189,10 @@ func _update_all() -> void:
 	_update_buy_skill_point_button()
 #	_focus_last_focused_skill()
 
+# Lets the dialog be closed when all dialogs are asked to close.
+func get_auto_close() -> Dialog.AutoClose:
+	return Dialog.AutoClose.CLOSE
+
 func cancel() -> bool:
 	self.close( 0.3 )
 	return true

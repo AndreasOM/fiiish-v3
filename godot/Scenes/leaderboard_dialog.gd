@@ -6,6 +6,10 @@ extends FiiishDialog
 @onready var steam_coins_texture_button: TextureButton = %SteamCoinsTextureButton
 @onready var steam_distance_texture_button: TextureButton = %SteamDistanceTextureButton
 
+# Lets the dialog be closed when all dialogs are asked to close.
+func get_auto_close() -> Dialog.AutoClose:
+	return Dialog.AutoClose.CLOSE
+
 func cancel() -> bool:
 	self.close( 0.3 )
 	return true

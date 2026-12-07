@@ -64,6 +64,10 @@ func set_game( g: Game) -> void:
 #func _process(_delta: float) -> void:
 #	pass
 
+# Lets the dialog be closed when all dialogs are asked to close.
+func get_auto_close() -> Dialog.AutoClose:
+	return Dialog.AutoClose.CLOSE
+
 func cancel() -> bool:
 	self.fade_out( 0.3 )
 	return true
