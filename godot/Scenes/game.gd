@@ -501,12 +501,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if !self._is_in_zone_editor:
 		match self._state:
 			Game.State.WAITING_FOR_START:
+				match self._active_action_set:
+					"MenuControls":
+						if event.is_action_pressed("Menu_GotoSwim"):
+							%DialogManager.auto_close_dialogs( 0.3 )
+						return
+					_:
+						pass
 				if event.is_action_pressed("Swim_Dive"):
-					match self._active_action_set:
-						"MenuControls":
-							return
-						_:
-							pass
 					self._goto_state_swimming()
 					return
 			Game.State.GAME_OVER:
