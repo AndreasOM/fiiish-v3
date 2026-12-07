@@ -497,26 +497,65 @@ func next_game_mode() -> GameModes.Mode:
 	
 	return _mode
 
+# Brings the player back to the game from dialogs and pause, and from the result screen to the next run. Does nothing in states without a way back or while a dialog refuses to be closed.
+func _quick_resume() -> void:
+	match self._state:
+		Game.State.WAITING_FOR_START:
+			pass
+		Game.State.SWIMMING:
+			pass
+		Game.State.GAME_OVER:
+			pass
+		Game.State.INITIAL:
+			return
+		Game.State.PREPARING_FOR_START:
+			return
+		Game.State.RESULT:
+			return
+		Game.State.DEAD:
+			return
+		Game.State.DEAD_AUTORESPAWN:
+			return
+		Game.State.ABORT_SWIM:
+			return
+	var dialogs_closed: bool = %DialogManager.auto_close_dialogs( 0.3 )
+	if !dialogs_closed:
+		return
+	if self.fiiish_pause_manager != null:
+		var pause_manager: PauseManager = self.fiiish_pause_manager.get_pause_manager()
+		pause_manager.request_player_resume()
+	match self._state:
+		Game.State.GAME_OVER:
+			self._goto_state_preparing_for_start()
+		_:
+			pass
+
+# Runs the quick resume when the event asks for it. Returns true when the event was the quick resume input.
+func _unhandled_input_quick_resume( event: InputEvent ) -> bool:
+	match self._active_action_set:
+		"MenuControls":
+			pass
+		_:
+			return false
+	if !event.is_action_pressed("Menu_GotoSwim"):
+		return false
+	self._quick_resume()
+	return true
+
 func _unhandled_input(event: InputEvent) -> void:
 	if !self._is_in_zone_editor:
+		var is_handled: bool = self._unhandled_input_quick_resume( event )
+		if is_handled:
+			return
 		match self._state:
 			Game.State.WAITING_FOR_START:
-				match self._active_action_set:
-					"MenuControls":
-						if event.is_action_pressed("Menu_GotoSwim"):
-							%DialogManager.auto_close_dialogs( 0.3 )
-						return
-					_:
-						pass
 				if event.is_action_pressed("Swim_Dive"):
+					match self._active_action_set:
+						"MenuControls":
+							return
+						_:
+							pass
 					self._goto_state_swimming()
-					return
-			Game.State.GAME_OVER:
-				if event.is_action_pressed("Menu_GotoSwim"): #:TODO-INPUT:
-					var dialogs_closed: bool = %DialogManager.auto_close_dialogs( 0.3 )
-					if !dialogs_closed:
-						return
-					self._goto_state_preparing_for_start()
 					return
 			Game.State.SWIMMING:
 				if event.is_action_pressed("Dev_Swim_JumpToNextZone"):
