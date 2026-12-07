@@ -249,4 +249,8 @@ func _on_play_button_pressed() -> void:
 	var event = InputEventAction.new()
 	event.action = "Menu_GotoSwim"
 	event.pressed = true
-	Input.parse_input_event(event)	
+	Input.parse_input_event(event)
+	var release_event: InputEventAction = InputEventAction.new()
+	release_event.action = "Menu_GotoSwim"
+	release_event.pressed = false
+	Input.parse_input_event( release_event )

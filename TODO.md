@@ -85,6 +85,7 @@
 - [x] Blocked restart while a question dialog is open
 - [x] Closed menus with the start key when the fish is ready
 - [x] Resumed from pause with the start key
+- [x] Released the start input after play button and script restart
 
 ### 2026-12-06
 #### OFFSTREAM
