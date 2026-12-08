@@ -28,7 +28,7 @@ enum AnimationStep {
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var full_h_box_container: HBoxContainer = %FullHBoxContainer
 @onready var play_h_box_container: HBoxContainer = %PlayHBoxContainer
-@onready var play_button: TextureButton = %PlayButton
+@onready var play_button: FiiishUI_ToggleButton = %PlayButton
 @onready var skill_upgrade_button: TextureButton = %SkillUpgradeButton
 @onready var leaderboard_button: TextureButton = %LeaderboardButton
 @onready var achievement_button: TextureButton = %AchievementButton
@@ -91,6 +91,10 @@ func _on_dialog_closed( id: DialogIds.Id ) -> void:
 
 func set_game( g: Game) -> void:
 	self.game = g
+	self.game.quick_resume_unlocked.connect( self._on_quick_resume_unlocked )
+
+func _on_quick_resume_unlocked() -> void:
+	self.play_button.goto_b()
 
 func _process(_delta: float) -> void:
 	if !Engine.is_editor_hint():
@@ -221,6 +225,10 @@ func close( duration: float) -> void:
 
 func open( duration: float) -> void:
 	_prepare_results()
+	if self.game.is_quick_resume_locked():
+		self.play_button.goto_a()
+	else:
+		self.play_button.goto_b()
 	self._update_button_container()
 	super.open( duration )
 	
@@ -245,7 +253,7 @@ func _on_leaderboard_button_pressed() -> void:
 func _on_achievement_button_pressed() -> void:
 	_dialog_manager.open_dialog( DialogIds.Id.ACHIEVEMENTS_DIALOG, 0.3 )
 
-func _on_play_button_pressed() -> void:
+func _on_play_button_toggle_requested( _state: FiiishUI_ToggleButton.ToggleState ) -> void:
 	var event = InputEventAction.new()
 	event.action = "Menu_GotoSwim"
 	event.pressed = true

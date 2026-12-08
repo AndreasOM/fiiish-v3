@@ -197,7 +197,7 @@ func take_screenshots( script_manager: ScriptManager ) -> void:
 	await script_manager.wait_until_dialog_closed( DialogIds.Id.LEADERBOARD_DIALOG )
 
 
-	script_manager.goto_swim()
+	await script_manager.goto_swim()
 
 
 #	await script_manager.wait_until_dialog_closed( DialogIds.Id.RESULT_DIALOG )

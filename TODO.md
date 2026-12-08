@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-08
+#### OFFSTREAM
+- [x] Locked restart for 3 seconds after death
+
 ### 2026-12-07
 #### OFFSTREAM
 - [x] Blocked restart while a question dialog is open

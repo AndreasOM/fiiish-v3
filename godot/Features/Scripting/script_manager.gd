@@ -134,6 +134,9 @@ func swim_down() -> void:
 	Input.parse_input_event(event)
 
 func goto_swim() -> void:
+	var deadline_msec = self._get_wait_deadline_msec()
+	while self.game.is_quick_resume_locked():
+		await self._wait_for_signal( self.game.quick_resume_unlocked, 0, deadline_msec, "goto_swim()" )
 	var event = InputEventAction.new()
 	event.action = "Menu_GotoSwim"
 	event.pressed = true

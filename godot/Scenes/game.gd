@@ -76,6 +76,19 @@ const KIDS_MODE_SUFFIX: String = "_kids_mode"
 
 var _active_action_set: String = ""
 
+const QUICK_RESUME_LOCK_SECONDS: float = 3.0
+
+enum QuickResumeLock {
+	UNLOCKED,
+	TIMED,
+	WAITING_FOR_RELEASE,
+}
+
+signal quick_resume_unlocked
+
+var _quick_resume_lock: Game.QuickResumeLock = Game.QuickResumeLock.UNLOCKED
+var _quick_resume_lock_seconds_left: float = 0.0
+
 func _ready() -> void:
 	print("Game - _ready()")
 
@@ -134,8 +147,9 @@ func get_run_taints() -> Array[ RunTaintIds.Id ]:
 	return self._run_taints
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process( delta: float ) -> void:
 #	print_rich("[color=yellow]game - _process ->[/color]")
+	self._update_quick_resume_lock( delta )
 	match self._state:
 		Game.State.INITIAL:
 			self._goto_state_waiting_for_start()
@@ -280,9 +294,11 @@ func _goto_state_abort_swim() -> void:
 func _on_last_fish_killed() -> void:
 	if self._state != Game.State.SWIMMING:
 		return
-		
+
+	self._lock_quick_resume()
+
 	%GameManager.pause()
-		
+
 	if !%GameManager.has_test_zone():
 		self._goto_state_result()
 	else:
@@ -497,8 +513,43 @@ func next_game_mode() -> GameModes.Mode:
 	
 	return _mode
 
-# Brings the player back to the game from dialogs and pause, and from the result screen to the next run. Does nothing in states without a way back or while a dialog refuses to be closed.
+# Returns true while the quick resume is locked after the death of the last fish.
+func is_quick_resume_locked() -> bool:
+	match self._quick_resume_lock:
+		Game.QuickResumeLock.UNLOCKED:
+			return false
+		Game.QuickResumeLock.TIMED:
+			return true
+		Game.QuickResumeLock.WAITING_FOR_RELEASE:
+			return true
+	return true
+
+# Locks the quick resume for QUICK_RESUME_LOCK_SECONDS.
+func _lock_quick_resume() -> void:
+	self._quick_resume_lock_seconds_left = Game.QUICK_RESUME_LOCK_SECONDS
+	self._quick_resume_lock = Game.QuickResumeLock.TIMED
+
+# Counts the quick resume lock down. Unlocks once the time is over and the quick resume input is released.
+func _update_quick_resume_lock( delta: float ) -> void:
+	match self._quick_resume_lock:
+		Game.QuickResumeLock.UNLOCKED:
+			return
+		Game.QuickResumeLock.TIMED:
+			self._quick_resume_lock_seconds_left -= delta
+			if self._quick_resume_lock_seconds_left > 0.0:
+				return
+			self._quick_resume_lock = Game.QuickResumeLock.WAITING_FOR_RELEASE
+		Game.QuickResumeLock.WAITING_FOR_RELEASE:
+			pass
+	if Input.is_action_pressed("Menu_GotoSwim"):
+		return
+	self._quick_resume_lock = Game.QuickResumeLock.UNLOCKED
+	self.quick_resume_unlocked.emit()
+
+# Brings the player back to the game from dialogs and pause, and from the result screen to the next run. Does nothing in states without a way back, while a dialog refuses to be closed or while the quick resume is locked.
 func _quick_resume() -> void:
+	if self.is_quick_resume_locked():
+		return
 	match self._state:
 		Game.State.WAITING_FOR_START:
 			pass

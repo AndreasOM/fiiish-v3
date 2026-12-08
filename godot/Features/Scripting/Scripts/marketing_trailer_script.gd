@@ -75,7 +75,7 @@ func end_run( script_manager: ScriptManager ) -> void:
 	script_manager.kill_all_fishes()
 	await script_manager.wait_for_game_state( Game.State.GAME_OVER )
 
-	script_manager.goto_swim()
+	await script_manager.goto_swim()
 	await script_manager.wait_for_game_state( Game.State.PREPARING_FOR_START )
 	
 func fetch_coins( script_manager: ScriptManager ) -> void:
