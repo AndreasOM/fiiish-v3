@@ -4,6 +4,13 @@ class_name FiiishPauseManager extends Node
 @export var _game: Game
 @export var _steam_input: SteamInput
 
+enum FocusLossAutopause {
+	ENABLED,
+	DISABLED,
+}
+
+var _focus_loss_autopause: FiiishPauseManager.FocusLossAutopause = FiiishPauseManager.FocusLossAutopause.ENABLED
+
 func _ready():
 	# Listen to signals coming UP from PauseManager
 	_pause_manager.pause_state_changed.connect(_on_pause_state_changed)
@@ -44,6 +51,11 @@ func _on_pause_state_changed(state: PauseManager.PauseState, reason: PauseManage
 # Debug wrapper for focus events
 func _on_focus_lost():
 	print("NEW PAUSE SYSTEM: focus_exited triggered")
+	match self._focus_loss_autopause:
+		FiiishPauseManager.FocusLossAutopause.ENABLED:
+			pass
+		FiiishPauseManager.FocusLossAutopause.DISABLED:
+			return
 	_pause_manager.notify_focus_lost()
 
 func _on_focus_gained():
@@ -51,10 +63,10 @@ func _on_focus_gained():
 	_pause_manager.notify_focus_gained()
 
 func disable_autopause_on_focus_lost() -> void:
-	self._pause_manager.disable_autopause_on_focus_lost()
+	self._focus_loss_autopause = FiiishPauseManager.FocusLossAutopause.DISABLED
 
 func enable_autopause_on_focus_lost() -> void:
-	self._pause_manager.enable_autopause_on_focus_lost()
+	self._focus_loss_autopause = FiiishPauseManager.FocusLossAutopause.ENABLED
 
 # Public API
 func toggle_player_pause() -> void:

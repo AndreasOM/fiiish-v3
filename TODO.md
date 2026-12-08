@@ -83,6 +83,7 @@
 ### 2026-12-08
 #### OFFSTREAM
 - [x] Locked restart for 3 seconds after death
+- [x] Fixed autopause switch for scripts
 
 ### 2026-12-07
 #### OFFSTREAM
