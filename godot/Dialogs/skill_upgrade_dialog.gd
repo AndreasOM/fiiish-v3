@@ -336,6 +336,8 @@ func _on_skill_reset_cancelled() -> void:
 	self.reset_skill_points_button.grab_focus.call_deferred()
 
 func _on_reset_skill_points_button_pressed() -> void:
+	if self._dialog_manager.has_dialog( DialogIds.Id.SKILL_RESET_CONFIRMATION_DIALOG ):
+		return
 	var d = _dialog_manager.open_dialog( DialogIds.Id.SKILL_RESET_CONFIRMATION_DIALOG, 0.3 )
 	var cd = d as FiiishConfirmationDialog
 	cd.set_title( "Reset Skills?" )

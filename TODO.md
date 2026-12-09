@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-09
+#### OFFSTREAM
+- [x] Fixed signal errors on repeated skill reset press
+
 ### 2026-12-08
 #### OFFSTREAM
 - [x] Locked restart for 3 seconds after death
