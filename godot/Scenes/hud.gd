@@ -16,3 +16,30 @@ func _process(_delta: float) -> void:
 			%CoinValueLabel.text = "%d" % coins
 			var distance = game_manager.distance_in_m()
 			%DistanceValueLabel.text = "%dm" % distance
+	%RunTaintOverlay.visible = self._is_tainted_run_going_on()
+
+# Returns true while the fish swims in a run that does not count for the leaderboards.
+func _is_tainted_run_going_on() -> bool:
+	if self.game == null:
+		return false
+	var state = self.game.get_state()
+	match state:
+		Game.State.INITIAL:
+			return false
+		Game.State.PREPARING_FOR_START:
+			return false
+		Game.State.WAITING_FOR_START:
+			return false
+		Game.State.SWIMMING:
+			return self.game.is_run_tainted()
+		Game.State.RESULT:
+			return false
+		Game.State.DEAD:
+			return false
+		Game.State.DEAD_AUTORESPAWN:
+			return false
+		Game.State.GAME_OVER:
+			return false
+		Game.State.ABORT_SWIM:
+			return false
+	return false

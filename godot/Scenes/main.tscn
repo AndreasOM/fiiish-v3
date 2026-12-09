@@ -254,6 +254,31 @@ label_settings = SubResource("LabelSettings_gt3je")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="RunTaintOverlay" type="MarginContainer" parent="UI/HUD" unique_id=1100223344]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Control" type="Control" parent="UI/HUD/RunTaintOverlay" unique_id=1100223345]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/HUD/RunTaintOverlay/Control" unique_id=1100223346]
+layout_mode = 0
+offset_top = 196.0
+offset_right = 300.0
+offset_bottom = 333.0
+rotation = -0.785398
+text = "UNRANKED"
+label_settings = SubResource("LabelSettings_gt3je")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="DebugUI" parent="UI" unique_id=429454850 node_paths=PackedStringArray("game") instance=ExtResource("2_3lm13")]
 process_mode = 3
 visible = false
