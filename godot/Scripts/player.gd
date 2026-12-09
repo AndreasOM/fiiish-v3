@@ -388,12 +388,14 @@ func give_coins( amount: int ):
 	self._total_coins += amount
 	if self._coins > self._max_coins:
 		self._max_coins = self._coins
+	self._is_dirty = true
 	
 func spend_coins( amount: int, _reason: String ) -> bool:
 	if _coins < amount:
 		return false
 		
 	_coins -= amount
+	self._is_dirty = true
 	return true
 	
 func can_afford_coins( amount: int ) -> bool:
@@ -404,9 +406,11 @@ func apply_distance( distance: int ) -> void:
 	_prev_best_distance = _best_distance
 	_best_distance = max(_best_distance, distance)
 	_last_distance = distance;
+	self._is_dirty = true
 	
 func give_skill_points( amount: int, _reason: String ) -> void:
 	_skill_points_gained += amount
+	self._is_dirty = true
 	
 func available_skill_points() -> int:
 	return _skill_points_gained - _skill_points_used
@@ -419,6 +423,7 @@ func use_skill_points( amount: int, _reason: String ) -> bool:
 		return false
 		
 	_skill_points_used += amount
+	self._is_dirty = true
 	
 	return true
 
@@ -434,10 +439,12 @@ func get_skill_level( id: SkillIds.Id ) -> int:
 	
 func set_skill_level( id: SkillIds.Id, level: int ) -> void:
 	_skills.set_entry( id, SkillLevel.new( level ) )
+	self._is_dirty = true
 	
 func reset_skills() -> void:
 	_skills.clear()
 	_skill_points_used = 0
+	self._is_dirty = true
 
 
 # version 6
@@ -462,9 +469,11 @@ func is_cheat_enabled( id: CheatIds.Id ) -> bool:
 	
 func enable_cheat( id: CheatIds.Id ) -> void:
 	self._cheats.add_entry( id )
+	self._is_dirty = true
 
 func disable_cheat( id: CheatIds.Id ) -> void:
 	self._cheats.erase( id )
+	self._is_dirty = true
 	
 
 func get_leaderboard( type: LeaderboardTypes.Type, default: Leaderboard = null ) -> Leaderboard:
@@ -490,6 +499,7 @@ func update_leaderboards( new_coins: int, distance: int ) -> Array[ LeaderboardT
 		first_ranks.push_back( LeaderboardTypes.Type.LOCAL_DISTANCE )
 
 	self._first_ranks_on_last_leaderboard_update = first_ranks
+	self._is_dirty = true
 	return first_ranks
 
 # Forgets the first ranks of the last leaderboard update, for a run that takes no part in the leaderboards.
@@ -538,6 +548,8 @@ func collect_achievement( id: String ) -> bool:
 	var found_id = self._completed_achievements.take( s_id )
 	if found_id == null:
 		return false
+	# Taken out of the completed list: saved data changed, also when the achievement turns out to be already collected.
+	self._is_dirty = true
 	if self._collected_achievements.has( s_id ):
 		return false
 		

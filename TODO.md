@@ -85,6 +85,7 @@
 - [x] Fixed signal errors on repeated skill reset press
 - [x] Added unranked overlay for tainted runs
 - [x] Added unranked stamp to result screen
+- [x] Marked player dirty on all changes to saved data
 
 ### 2026-12-08
 #### OFFSTREAM
