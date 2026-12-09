@@ -29,6 +29,8 @@ enum AnimationStep {
 @onready var full_h_box_container: HBoxContainer = %FullHBoxContainer
 @onready var play_h_box_container: HBoxContainer = %PlayHBoxContainer
 @onready var play_button: FiiishUI_ToggleButton = %PlayButton
+@onready var run_taint_stamp: Control = %RunTaintStamp
+@onready var run_taint_reasons_label: Label = %RunTaintReasonsLabel
 @onready var skill_upgrade_button: TextureButton = %SkillUpgradeButton
 @onready var leaderboard_button: TextureButton = %LeaderboardButton
 @onready var achievement_button: TextureButton = %AchievementButton
@@ -225,6 +227,7 @@ func close( duration: float) -> void:
 
 func open( duration: float) -> void:
 	_prepare_results()
+	self._update_run_taint_stamp()
 	if self.game.is_quick_resume_locked():
 		self.play_button.goto_a()
 	else:
@@ -232,6 +235,17 @@ func open( duration: float) -> void:
 	self._update_button_container()
 	super.open( duration )
 	
+# Stamps a run that does not count for the leaderboards as unranked, with the reasons.
+func _update_run_taint_stamp() -> void:
+	if !self.game.is_run_tainted():
+		self.run_taint_stamp.visible = false
+		return
+	var taints = self.game.get_run_taints()
+	var descriptions = taints.map( RunTaintIds.get_description_for_id )
+	var description_list = ", ".join( descriptions )
+	self.run_taint_reasons_label.text = description_list
+	self.run_taint_stamp.visible = true
+
 func _update_button_container() -> void:
 	if self._dialog_manager.game.is_in_kids_mode():
 		self.full_h_box_container.visible = false

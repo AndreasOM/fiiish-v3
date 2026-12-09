@@ -17,3 +17,15 @@ static func get_name_for_id( id: RunTaintIds.Id ) -> String:
 			return "ZONE_SKIP"
 		_:
 			return "[UNKNOWN]"
+
+## Returns the words that tell a player why the run does not count.
+static func get_description_for_id( id: RunTaintIds.Id ) -> String:
+	match id:
+		RunTaintIds.Id.CHEAT:
+			return "cheat"
+		RunTaintIds.Id.USER_ZONE:
+			return "user zone"
+		RunTaintIds.Id.ZONE_SKIP:
+			return "zone skip"
+		_:
+			return "unknown"

@@ -84,6 +84,7 @@
 #### OFFSTREAM
 - [x] Fixed signal errors on repeated skill reset press
 - [x] Added unranked overlay for tainted runs
+- [x] Added unranked stamp to result screen
 
 ### 2026-12-08
 #### OFFSTREAM
