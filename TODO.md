@@ -92,6 +92,7 @@
 - [x] Stopped tainted runs from counting for the progress of the player
 - [x] Made the dirty flag of the player see changes of the zone editor save
 - [x] Stopped collected achievements from getting into the completed list again
+- [x] Made the open check of dialogs treat fading in as open and fading out as closed
 
 ### 2026-12-09
 #### OFFSTREAM

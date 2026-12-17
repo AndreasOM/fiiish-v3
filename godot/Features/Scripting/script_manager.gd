@@ -315,15 +315,51 @@ func show_toasts() -> void:
 
 func wait_until_dialog_open( id: DialogIds.Id ) -> void:
 	var deadline_msec = self._get_wait_deadline_msec()
-	while !self.dialog_manager.is_dialog_open( id ):
+	while !self._is_dialog_fully_open( id ):
 		await self._check_wait_timeout( deadline_msec, "wait_until_dialog_open( %d )" % [ id ] )
 		await get_tree().process_frame
 
 func wait_until_dialog_closed( id: DialogIds.Id ) -> void:
 	var deadline_msec = self._get_wait_deadline_msec()
-	while self.dialog_manager.is_dialog_open( id ):
+	while !self._is_dialog_fully_closed( id ):
 		await self._check_wait_timeout( deadline_msec, "wait_until_dialog_closed( %d )" % [ id ] )
 		await get_tree().process_frame
+
+# Returns true when the dialog is open and not fading.
+func _is_dialog_fully_open( id: DialogIds.Id ) -> bool:
+	var dialog: Dialog = self.dialog_manager.find_dialog( id )
+	if dialog == null:
+		return false
+	match dialog.get_state():
+		Dialog.State.OPEN:
+			return true
+		Dialog.State.OPENING:
+			return false
+		Dialog.State.CLOSING:
+			return false
+		Dialog.State.CLOSED:
+			return false
+		Dialog.State.UNINITIALISED:
+			return false
+	return false
+
+# Returns true when the dialog is closed and not fading, or does not exist.
+func _is_dialog_fully_closed( id: DialogIds.Id ) -> bool:
+	var dialog: Dialog = self.dialog_manager.find_dialog( id )
+	if dialog == null:
+		return true
+	match dialog.get_state():
+		Dialog.State.CLOSED:
+			return true
+		Dialog.State.UNINITIALISED:
+			return true
+		Dialog.State.OPENING:
+			return false
+		Dialog.State.OPEN:
+			return false
+		Dialog.State.CLOSING:
+			return false
+	return false
 
 # Waits until `key` is pressed and then released again.
 func wait_for_key_press_and_release( key: Key ) -> void:
