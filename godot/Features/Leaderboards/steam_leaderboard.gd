@@ -1,5 +1,5 @@
 class_name SteamLeaderboard
-extends Object
+extends RefCounted
 
 class Score:
 #	var leaderboard_type: LeaderboardTypes.Type
