@@ -90,7 +90,7 @@ func _update_look() -> void:
 	var ttheme = _get_preferred_theme()
 	
 	if tree != null && self.tween != null:
-		var t = tree.create_tween()
+		var t = self.create_tween()
 		t.set_trans( Tween.TRANS_SPRING )
 		t.set_ease( Tween.EASE_IN_OUT )
 		self.tween.set_highlighted(

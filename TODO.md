@@ -88,6 +88,7 @@
 - [x] Fixed developer console not closing with the toggle key on Godot 4.8
 - [x] Added one backdrop for dialogs that tints the screen and blocks clicks
 - [x] Fixed skill configs leaking at exit
+- [x] Fixed tween errors when the leaderboard list is refilled
 
 ### 2026-12-09
 #### OFFSTREAM
