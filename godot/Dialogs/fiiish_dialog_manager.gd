@@ -60,13 +60,11 @@ func _dialog_closing( dialog: Dialog ) -> void:
 
 func _dialog_closed( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_closed %s" % dialog.name )
-	dialog.visible = false
 	var id: DialogIds.Id = dialog.id as DialogIds.Id
 	Events.broadcast_dialog_closed( id )
 
 func _dialog_opening( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_opening %s" % dialog.name )
-	dialog.visible = true
 
 func _dialog_opened( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_opened %s" % dialog.name )

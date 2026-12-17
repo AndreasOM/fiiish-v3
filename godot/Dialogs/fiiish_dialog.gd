@@ -67,6 +67,7 @@ func fade_in(duration: float) -> void:
 		_fader.fade_in(duration)
 	else:
 		self.opening()
+		self.visible = true
 		self.modulate.a = 1.0
 		self.opened()
 
@@ -76,5 +77,6 @@ func fade_out(duration: float) -> void:
 	else:
 		self.closing()
 		self.modulate.a = 0.0
+		self.visible = false
 		self.closed()
 	
