@@ -34,6 +34,7 @@ func _ready() -> void:
 
 	Events.log_event.connect( _on_log_event )
 	%LineEdit.gui_input.connect( _on_line_edit_gui_input )
+	%LineEdit.draw.connect( self._on_line_edit_draw )
 
 	print_rich("[color=green]<- developer_console_dialog _ready()[/color]")
 
@@ -72,6 +73,19 @@ func _process(_delta: float) -> void:
 		if Platform.is_developer():
 			if self._fader != null:
 				self._fader.toggle( 0.1 )
+
+# The input line switches text composition on again on every draw while it is edited.
+func _on_line_edit_draw() -> void:
+	self._switch_off_text_composition()
+
+# Switches text composition (dead keys, IME) off for the window of the console.
+# With composition on, Godot 4.8 on macOS delivers no key event for a toggle key that is a dead key,
+# so the console could not be closed. See https://github.com/godotengine/godot/issues/126603
+func _switch_off_text_composition() -> void:
+	var window: Window = self.get_window()
+	if window == null:
+		return
+	window.set_ime_active( false )
 
 func _input(event) -> void:
 	if _block_input: # You can also check which actions using is_action.
