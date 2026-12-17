@@ -119,6 +119,7 @@ static func load_from_file( path: String ) -> Player:
 		_copy_save_aside( path, "backup-save%d" % [ player._loaded_version ] )
 
 	player._is_dirty = false
+	player._zone_editor_save.clear_dirty()
 	return player
 
 # Returns a copy of the player with everything that is saved.
@@ -189,6 +190,7 @@ func save_with_suffix( suffix: String ) -> void:
 
 	if s.save_file( p ):
 		self._is_dirty = false
+		self._zone_editor_save.clear_dirty()
 	else:
 		push_warning( "Failed saving player to %s" % [ p ] )
 	
@@ -197,7 +199,7 @@ func save() -> void:
 
 ## True while the player has changes that are not in its save file yet.
 func is_dirty() -> bool:
-	return self._is_dirty
+	return self._is_dirty || self._zone_editor_save.is_dirty()
 
 func serialize( s: Serializer ) -> bool:
 
