@@ -14,7 +14,6 @@ var _fader: OmgCanvasItemAlphaFader = null
 var _backdrop_rect: ColorRect = null
 
 func _ready() -> void:
-	_fader = get_node_or_null("Fader") as OmgCanvasItemAlphaFader
 	if _fader != null:
 		_fader.fading_in.connect(_on_fader_fading_in)
 		_fader.faded_in.connect(opened)
@@ -46,10 +45,10 @@ func _initialise() -> void:
 			self._add_tinted_blocker()
 		Backdrop.NONE:
 			pass
-	var fader: OmgCanvasItemAlphaFader = self.get_node_or_null( "Fader" ) as OmgCanvasItemAlphaFader
-	if fader == null:
+	self._fader = self.get_node_or_null( "Fader" ) as OmgCanvasItemAlphaFader
+	if self._fader == null:
 		return
-	fader.start_state = OmgCanvasItemAlphaFader.StartState.FADED_OUT
+	self._fader.start_state = OmgCanvasItemAlphaFader.StartState.FADED_OUT
 
 func _on_fader_fading_in(_duration: float) -> void:
 	opening()
