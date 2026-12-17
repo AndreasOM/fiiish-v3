@@ -83,6 +83,7 @@
 ### 2026-12-17
 #### OFFSTREAM
 - [x] Fixed cancel and confirm reaching dialogs that fade out
+- [x] Updated to Godot 4.8
 
 ### 2026-12-09
 #### OFFSTREAM

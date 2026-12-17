@@ -214,7 +214,7 @@ jobs:
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@ac93246ea68518a384c1c280a496e5989341f2f6 # v2.4.3
         with:
-          version: 4.7.1
+          version: 4.8.0
 #          version: 4.5.1
 #          version: 4.4.1
           use-dotnet: false
