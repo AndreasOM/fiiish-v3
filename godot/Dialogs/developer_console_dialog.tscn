@@ -14,6 +14,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_6hvpm")
 layer = 1
+lifetime = 1
 
 [node name="Fader" type="Node" parent="."]
 script = ExtResource("2_gh15d")

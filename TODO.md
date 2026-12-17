@@ -86,6 +86,7 @@
 - [x] Updated to Godot 4.8
 - [x] Added child walker to omg-lib and used it for the dialog walks
 - [x] Reduced font size of zone editor menu buttons
+- [x] Added dialogs that are kept when closed to omg-lib and used it for the developer console
 
 ### 2026-12-09
 #### OFFSTREAM

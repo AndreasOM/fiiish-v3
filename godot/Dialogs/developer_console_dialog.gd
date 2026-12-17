@@ -192,7 +192,7 @@ func _on_fader_fading_in(_duration: float) -> void:
 	%LineEdit.grab_focus.call_deferred()
 
 func closed() -> void:
-#	super.closed()
+	super.closed()
 	self.visible = false
 	self._block_input = false
 
