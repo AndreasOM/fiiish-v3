@@ -529,6 +529,8 @@ func add_completed_achievements( achievements: Array[ String ] ) -> void:
 	self._last_achievements = achievements
 	for a in achievements:
 		var s = SerializableString.new( a )
+		if self._collected_achievements.has( s ):
+			continue
 		if !self._completed_achievements.has( s ):
 			self._completed_achievements.push_back( s )
 			self._is_dirty = true
