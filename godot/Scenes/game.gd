@@ -546,75 +546,117 @@ func _update_quick_resume_lock( delta: float ) -> void:
 	self._quick_resume_lock = Game.QuickResumeLock.UNLOCKED
 	self.quick_resume_unlocked.emit()
 
-# Brings the player back to the game from dialogs and pause, and from the result screen to the next run. Does nothing in states without a way back, while a dialog refuses to be closed or while the quick resume is locked.
-func _quick_resume() -> void:
-	if self.is_quick_resume_locked():
-		return
-	match self._state:
-		Game.State.WAITING_FOR_START:
-			pass
-		Game.State.SWIMMING:
-			pass
-		Game.State.GAME_OVER:
-			pass
-		Game.State.INITIAL:
-			return
-		Game.State.PREPARING_FOR_START:
-			return
-		Game.State.RESULT:
-			return
-		Game.State.DEAD:
-			return
-		Game.State.DEAD_AUTORESPAWN:
-			return
-		Game.State.ABORT_SWIM:
-			return
+# Brings the player back to the game from dialogs and pause. Returns true when the player is back in the game.
+func _quick_resume() -> bool:
+	var is_locked: bool = self.is_quick_resume_locked()
+	if is_locked:
+		return false
 	var dialogs_closed: bool = %DialogManager.auto_close_dialogs( 0.3 )
 	if !dialogs_closed:
-		return
+		return false
 	if self.fiiish_pause_manager != null:
 		var pause_manager: PauseManager = self.fiiish_pause_manager.get_pause_manager()
 		pause_manager.request_player_resume()
-	match self._state:
-		Game.State.GAME_OVER:
-			self._goto_state_preparing_for_start()
-		_:
-			pass
+	return true
 
-# Runs the quick resume when the event asks for it. Returns true when the event was the quick resume input.
-func _unhandled_input_quick_resume( event: InputEvent ) -> bool:
+# Returns true when the event is the quick resume input.
+func _is_quick_resume_input( event: InputEvent ) -> bool:
 	match self._active_action_set:
 		"MenuControls":
 			pass
 		_:
 			return false
-	if !event.is_action_pressed("Menu_GotoSwim"):
+	return event.is_action_pressed( "Menu_GotoSwim" )
+
+# Handles the input while waiting for the start. Returns true when the event was handled.
+func _unhandled_input_waiting_for_start( event: InputEvent ) -> bool:
+	var is_quick_resume_input: bool = self._is_quick_resume_input( event )
+	if is_quick_resume_input:
+		self._quick_resume()
+		return true
+	if !event.is_action_pressed( "Swim_Dive" ):
 		return false
-	self._quick_resume()
+	match self._active_action_set:
+		"MenuControls":
+			return true
+		_:
+			pass
+	self._goto_state_swimming()
 	return true
+
+# Handles the input while swimming. Returns true when the event was handled.
+func _unhandled_input_swimming( event: InputEvent ) -> bool:
+	var is_quick_resume_input: bool = self._is_quick_resume_input( event )
+	if is_quick_resume_input:
+		self._quick_resume()
+		return true
+	if !event.is_action_pressed( "Dev_Swim_JumpToNextZone" ):
+		return false
+	var is_developer: bool = Platform.is_developer()
+	if !is_developer:
+		return false
+	self._taint_run( RunTaintIds.Id.ZONE_SKIP )
+	self.game_manager.jump_to_next_zone()
+	return false
+
+# Handles the input on the game over screen. Returns true when the event was handled.
+func _unhandled_input_game_over( event: InputEvent ) -> bool:
+	var is_quick_resume_input: bool = self._is_quick_resume_input( event )
+	if !is_quick_resume_input:
+		return false
+	var is_resumed: bool = self._quick_resume()
+	if is_resumed:
+		self._goto_state_preparing_for_start()
+	return true
+
+# Handles the input in the initial state. Returns true when the event was handled.
+func _unhandled_input_initial( event: InputEvent ) -> bool:
+	return self._is_quick_resume_input( event )
+
+# Handles the input while preparing for the start. Returns true when the event was handled.
+func _unhandled_input_preparing_for_start( event: InputEvent ) -> bool:
+	return self._is_quick_resume_input( event )
+
+# Handles the input on the result screen. Returns true when the event was handled.
+func _unhandled_input_result( event: InputEvent ) -> bool:
+	return self._is_quick_resume_input( event )
+
+# Handles the input while dead. Returns true when the event was handled.
+func _unhandled_input_dead( event: InputEvent ) -> bool:
+	return self._is_quick_resume_input( event )
+
+# Handles the input while dead with automatic respawn. Returns true when the event was handled.
+func _unhandled_input_dead_autorespawn( event: InputEvent ) -> bool:
+	return self._is_quick_resume_input( event )
+
+# Handles the input while the swim is aborted. Returns true when the event was handled.
+func _unhandled_input_abort_swim( event: InputEvent ) -> bool:
+	return self._is_quick_resume_input( event )
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !self._is_in_zone_editor:
-		var is_handled: bool = self._unhandled_input_quick_resume( event )
+		var is_handled: bool = false
+		match self._state:
+			Game.State.INITIAL:
+				is_handled = self._unhandled_input_initial( event )
+			Game.State.PREPARING_FOR_START:
+				is_handled = self._unhandled_input_preparing_for_start( event )
+			Game.State.WAITING_FOR_START:
+				is_handled = self._unhandled_input_waiting_for_start( event )
+			Game.State.SWIMMING:
+				is_handled = self._unhandled_input_swimming( event )
+			Game.State.RESULT:
+				is_handled = self._unhandled_input_result( event )
+			Game.State.DEAD:
+				is_handled = self._unhandled_input_dead( event )
+			Game.State.DEAD_AUTORESPAWN:
+				is_handled = self._unhandled_input_dead_autorespawn( event )
+			Game.State.GAME_OVER:
+				is_handled = self._unhandled_input_game_over( event )
+			Game.State.ABORT_SWIM:
+				is_handled = self._unhandled_input_abort_swim( event )
 		if is_handled:
 			return
-		match self._state:
-			Game.State.WAITING_FOR_START:
-				if event.is_action_pressed("Swim_Dive"):
-					match self._active_action_set:
-						"MenuControls":
-							return
-						_:
-							pass
-					self._goto_state_swimming()
-					return
-			Game.State.SWIMMING:
-				if event.is_action_pressed("Dev_Swim_JumpToNextZone"):
-					if Platform.is_developer():
-						self._taint_run( RunTaintIds.Id.ZONE_SKIP )
-						self.game_manager.jump_to_next_zone()
-			_:
-				pass
 
 	# What the Elf?!
 	%GameSubViewport.push_input( event )
