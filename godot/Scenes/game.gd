@@ -89,18 +89,6 @@ signal quick_resume_unlocked
 var _quick_resume_lock: Game.QuickResumeLock = Game.QuickResumeLock.UNLOCKED
 var _quick_resume_lock_seconds_left: float = 0.0
 
-# Dispatches the notifications of the game.
-func _notification( what: int ) -> void:
-	match what:
-		NOTIFICATION_PREDELETE:
-			self._free_skill_config_manager()
-		_:
-			pass
-
-# Frees the skill config manager.
-func _free_skill_config_manager() -> void:
-	self._skill_config_manager.free()
-
 func _ready() -> void:
 	print("Game - _ready()")
 

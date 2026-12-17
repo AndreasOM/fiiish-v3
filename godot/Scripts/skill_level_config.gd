@@ -1,4 +1,4 @@
-extends Object
+extends RefCounted
 class_name SkillLevelConfig
 
 # var skill_effect_id: SkillEffectIds.Id

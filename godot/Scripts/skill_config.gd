@@ -1,4 +1,4 @@
-extends Object
+extends RefCounted
 class_name SkillConfig
 
 var _skill_id: SkillIds.Id = SkillIds.Id.NONE
