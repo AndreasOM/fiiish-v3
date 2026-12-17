@@ -95,6 +95,7 @@
 - [x] Made the open check of dialogs treat fading in as open and fading out as closed
 - [x] Fixed dialogs getting stuck when opened and closed in the same frame
 - [x] Made opening a dialog that fades out open it again
+- [x] Stopped closing a dialog again from slowing down its fade out
 
 ### 2026-12-09
 #### OFFSTREAM
