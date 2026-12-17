@@ -89,6 +89,7 @@
 - [x] Added one backdrop for dialogs that tints the screen and blocks clicks
 - [x] Fixed skill configs leaking at exit
 - [x] Fixed tween errors when the leaderboard list is refilled
+- [x] Stopped tainted runs from counting for the progress of the player
 
 ### 2026-12-09
 #### OFFSTREAM

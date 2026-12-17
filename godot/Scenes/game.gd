@@ -59,6 +59,7 @@ var _player: Player = Player.new()
 
 # Why the current run does not count for the leaderboards. Empty for an honest run.
 var _run_taints: Array[ RunTaintIds.Id ] = []
+var _result_player: Player = null
 var _settings: Settings = Settings.new()
 
 var _skill_config_manager: SkillConfigManager = SkillConfigManager.new()
@@ -203,6 +204,12 @@ func get_fiiish_pause_manager() -> FiiishPauseManager:
 
 func get_player() -> Player:
 	return _player
+
+# Returns the player that holds the result of the last run.
+func get_result_player() -> Player:
+	if self._result_player != null:
+		return self._result_player
+	return self._player
 	
 func get_settings() -> Settings:
 	return self._settings
@@ -241,6 +248,7 @@ func _goto_state_initial() -> void:
 
 func _goto_state_swimming() -> void:
 	self._reset_run_taints()
+	self._result_player = null
 	self._set_state( Game.State.SWIMMING )
 	self.fish_manager.start_swimming()
 	var pc = self._player.increase_play_count()
@@ -330,22 +338,22 @@ func _on_all_fish_waiting_for_start() -> void:
 	
 func _credit_last_swim() -> void:
 	var coins = %GameManager.take_coins()
-	_player.give_coins(coins)
-	
 	var distance = %GameManager.take_current_distance_in_meters()
-	_player.apply_distance(distance)
-	
+
 	self.sync_achievements_with_player( _player )
-	
+
 	if self.is_run_tainted():
 		var taint_names = self._run_taints.map( RunTaintIds.get_name_for_id )
 		var taint_list = ", ".join( taint_names )
-		print( "Game: run is tainted (%s), not entered into the leaderboards" % [ taint_list ] )
-		self._player.clear_first_ranks_on_last_leaderboard_update()
+		print( "Game: run is tainted (%s), not credited to the player" % [ taint_list ] )
 		self._player.save()
+		var player_copy: Player = self._player.create_copy()
+		self._credit_swim_to_player( player_copy, coins, distance )
+		self._result_player = player_copy
 		return
 
-	var first_ranks = _player.update_leaderboards( coins, distance )
+	var first_ranks = self._credit_swim_to_player( self._player, coins, distance )
+	self._result_player = self._player
 	_player.save();
 	
 	# update scores to steam
@@ -355,6 +363,13 @@ func _credit_last_swim() -> void:
 	if first_ranks.has( LeaderboardTypes.Type.LOCAL_DISTANCE ):
 		self.new_local_highscore.emit( LeaderboardTypes.Type.LOCAL_DISTANCE, distance )
 		
+# Gives the coins and the distance of a swim to the player and enters them into the local leaderboards.
+# Returns the local leaderboards the swim took the first rank of.
+func _credit_swim_to_player( player: Player, coins: int, distance: int ) -> Array[ LeaderboardTypes.Type ]:
+	player.give_coins( coins )
+	player.apply_distance( distance )
+	return player.update_leaderboards( coins, distance )
+
 func mark_achievement_completed( id: String ) -> void:
 	self.achievement_manager.mark_achievement_completed( id )
 

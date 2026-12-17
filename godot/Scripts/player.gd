@@ -121,6 +121,21 @@ static func load_from_file( path: String ) -> Player:
 	player._is_dirty = false
 	return player
 
+# Returns a copy of the player with everything that is saved.
+func create_copy() -> Player:
+	var s: Serializer = Serializer.new()
+	var copy: Player = Player.new()
+	var is_written: bool = self.serialize( s )
+	if !is_written:
+		push_error( "Failed writing the player for a copy" )
+		return copy
+	s.rewind_for_reading()
+	var is_read: bool = copy.serialize( s )
+	if !is_read:
+		push_error( "Failed reading the copy of the player" )
+		return Player.new()
+	return copy
+
 ## Copies a save file to `<path>.<label>-<game version>-<UTC timestamp>`.
 static func _copy_save_aside( path: String, label: String ) -> void:
 	var stamp = Time.get_datetime_string_from_system( true ).replace( "-", "" ).replace( ":", "" )
@@ -501,10 +516,6 @@ func update_leaderboards( new_coins: int, distance: int ) -> Array[ LeaderboardT
 	self._first_ranks_on_last_leaderboard_update = first_ranks
 	self._is_dirty = true
 	return first_ranks
-
-# Forgets the first ranks of the last leaderboard update, for a run that takes no part in the leaderboards.
-func clear_first_ranks_on_last_leaderboard_update() -> void:
-	self._first_ranks_on_last_leaderboard_update = []
 
 func get_first_ranks_on_last_leaderboard_update() -> Array[ LeaderboardTypes.Type ]:
 	return self._first_ranks_on_last_leaderboard_update

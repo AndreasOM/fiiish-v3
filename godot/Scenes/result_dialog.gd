@@ -135,7 +135,7 @@ func _process(_delta: float) -> void:
 	bestDistanceResultRow.was_best = best
 
 func _prepare_results() -> void:
-	var player = game.get_player()
+	var player = self.game.get_result_player()
 	var coins = player.last_coins()
 	var distance = player.last_distance()
 	var first_ranks = player.get_first_ranks_on_last_leaderboard_update()

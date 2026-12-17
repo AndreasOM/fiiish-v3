@@ -162,23 +162,25 @@ func _process(_delta: float) -> void:
 	if !self.game.is_in_zone_editor():
 		if !self._paused:
 			if !self.has_test_zone():
-				var achievement_counter_manager = self.game.achievement_counter_manager
-				var d = distance_in_m();
-				achievement_counter_manager.set_counter( AchievementCounterIds.Id.DISTANCE_IN_SINGLE_RUN, d )
-				var old_d = self.game.get_player().total_distance()
-				achievement_counter_manager.set_counter( AchievementCounterIds.Id.TOTAL_DISTANCE, old_d + d )
-				var c = coins()
-				achievement_counter_manager.set_counter( AchievementCounterIds.Id.COINS_IN_SINGLE_RUN, c )
-				var total_coins = self.game.get_player().total_coins() + c
-				achievement_counter_manager.set_counter( AchievementCounterIds.Id.TOTAL_COINS, total_coins )
-				var max_coins = self.game.get_player().max_coins()
-				var player_coins = self.game.get_player().coins()
-				max_coins = max( max_coins, player_coins + c )
-				achievement_counter_manager.set_counter( AchievementCounterIds.Id.MAX_COINS, max_coins )
-				var coins_10_seconds = self._rolling_counter_coins_10_seconds.get_total()
-				# print("Coins 10 seconds: %d" % coins_10_seconds )
-				achievement_counter_manager.set_counter( AchievementCounterIds.Id.COINS_PER_10_SECONDS, coins_10_seconds )
-				# is a node now! # self._achievement_manager._process( delta )
+				var is_run_tainted: bool = self.game.is_run_tainted()
+				if !is_run_tainted:
+					var achievement_counter_manager = self.game.achievement_counter_manager
+					var d = distance_in_m();
+					achievement_counter_manager.set_counter( AchievementCounterIds.Id.DISTANCE_IN_SINGLE_RUN, d )
+					var old_d = self.game.get_player().total_distance()
+					achievement_counter_manager.set_counter( AchievementCounterIds.Id.TOTAL_DISTANCE, old_d + d )
+					var c = coins()
+					achievement_counter_manager.set_counter( AchievementCounterIds.Id.COINS_IN_SINGLE_RUN, c )
+					var total_coins = self.game.get_player().total_coins() + c
+					achievement_counter_manager.set_counter( AchievementCounterIds.Id.TOTAL_COINS, total_coins )
+					var max_coins = self.game.get_player().max_coins()
+					var player_coins = self.game.get_player().coins()
+					max_coins = max( max_coins, player_coins + c )
+					achievement_counter_manager.set_counter( AchievementCounterIds.Id.MAX_COINS, max_coins )
+					var coins_10_seconds = self._rolling_counter_coins_10_seconds.get_total()
+					# print("Coins 10 seconds: %d" % coins_10_seconds )
+					achievement_counter_manager.set_counter( AchievementCounterIds.Id.COINS_PER_10_SECONDS, coins_10_seconds )
+					# is a node now! # self._achievement_manager._process( delta )
 
 #	if Input.is_key_pressed(KEY_D):
 #		_distance += 100 * pixels_per_meter
