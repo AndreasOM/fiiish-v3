@@ -45,8 +45,6 @@
 - [ ] Steam: Add opt-in for steam input
 - [ ] Move Player to rust, and implement Serializer for direct use
 - [ ] Steam: Refactor leaderboards, and maybe extract into shared
-- [ ] Cleanup: Remove or fix PerformanceMonitor, etc
-- [ ] Feature: Allow a developer to enable the PerformanceMonitor in release builds (off there by default, so the perf section of the developer overlay is empty)
 - [ ] Cleanup: Research replacing Script constants in main.gd
 
 - [ ] Cleanup: Improve pause handling, once more
