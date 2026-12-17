@@ -97,6 +97,7 @@
 - [x] Made opening a dialog that fades out open it again
 - [x] Stopped closing a dialog again from slowing down its fade out
 - [x] Made reversing the fade of a dialog as fast as the fade it reverses
+- [x] Fixed typos in the kids mode info text
 
 ### 2026-12-09
 #### OFFSTREAM

@@ -6,4 +6,4 @@ No highscores, no achievements, no skill upgrades.
 No menu!
 Check [url]https://games.omnimad.net/games/fiiish-classic/kidsmode/[/url] on how to disable KidsMode.
 
-You main progress is save, and will be waiting for you when you leave KidsMode.
+Your main progress is safe, and will be waiting for you when you leave KidsMode.
