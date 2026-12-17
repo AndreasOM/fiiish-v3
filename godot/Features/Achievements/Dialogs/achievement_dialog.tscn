@@ -25,13 +25,6 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_1w6v2")
 
-[node name="ColorRect" type="ColorRect" parent="FadeablePanelContainer"]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.0902, 0.661877, 0.82, 0.25098)
-
 [node name="ShopFrameTextureRect" parent="FadeablePanelContainer" instance=ExtResource("3_vsi8y")]
 layout_mode = 2
 

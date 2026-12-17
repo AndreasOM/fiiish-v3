@@ -88,6 +88,7 @@
 - [x] Reduced font size of zone editor menu buttons
 - [x] Added dialogs that are kept when closed to omg-lib and used it for the developer console
 - [x] Fixed developer console not closing with the toggle key on Godot 4.8
+- [x] Added one backdrop for dialogs that tints the screen and blocks clicks
 
 ### 2026-12-09
 #### OFFSTREAM

@@ -21,6 +21,7 @@ grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 script = ExtResource("1_ucsjx")
+backdrop = 1
 
 [node name="Fader" type="Node" parent="."]
 script = ExtResource("2_0u0x8")

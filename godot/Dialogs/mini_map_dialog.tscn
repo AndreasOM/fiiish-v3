@@ -17,6 +17,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 mouse_filter = 2
 script = ExtResource("1_0qp1s")
+backdrop = 1
 
 [node name="Fader" type="Node" parent="."]
 script = ExtResource("2_0qp1s")

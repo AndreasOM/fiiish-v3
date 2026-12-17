@@ -27,12 +27,6 @@ metadata/_custom_type_script = "uid://c7r2stxdangf5"
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_yo47v")
 
-[node name="ColorRect" type="ColorRect" parent="FadeablePanelContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.0902, 0.661877, 0.82, 0.25098)
-
 [node name="TextureRect" type="TextureRect" parent="FadeablePanelContainer"]
 layout_mode = 2
 size_flags_horizontal = 4

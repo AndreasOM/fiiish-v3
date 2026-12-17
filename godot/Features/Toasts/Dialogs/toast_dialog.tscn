@@ -16,6 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_3xme6")
+backdrop = 1
 push_speed = 48.0
 reward_test_icon = ExtResource("2_2on31")
 

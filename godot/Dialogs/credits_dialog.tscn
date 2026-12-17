@@ -23,12 +23,6 @@ metadata/_custom_type_script = "uid://c7r2stxdangf5"
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="FadeableContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.0902, 0.661877, 0.82, 0.25098)
-
 [node name="TextureRect" type="TextureRect" parent="FadeableContainer"]
 layout_mode = 2
 size_flags_horizontal = 4

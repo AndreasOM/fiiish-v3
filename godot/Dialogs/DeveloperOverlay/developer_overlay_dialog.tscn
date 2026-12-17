@@ -13,6 +13,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_xax1l")
 layer = 1
+backdrop = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2

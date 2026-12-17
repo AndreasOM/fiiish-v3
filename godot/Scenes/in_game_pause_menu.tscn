@@ -36,6 +36,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_6l8pp")
 layer = 1
+backdrop = 1
 
 [node name="Fader" type="Node" parent="."]
 script = ExtResource("2_pncls")
