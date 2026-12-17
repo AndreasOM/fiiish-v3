@@ -78,17 +78,6 @@ func _on_skills_upgrade_button_pressed() -> void:
 	print("DIALOG_MANAGER: Skills upgrade button pressed")
 	open_dialog( DialogIds.Id.SKILL_UPGRADE_DIALOG, 0.3 )
 
-func is_dialog_closed( id: DialogIds.Id ) -> bool:
-	return !self.is_dialog_open( id )
-
-func get_dialog( id: DialogIds.Id ) -> Dialog:
-	var dialog = _dialogs.get( id ) as Dialog
-	if dialog == null:
-		push_warning("DIALOG_MANAGER: Dialog %d not found" % id )
-		return null
-
-	return dialog
-
 func _on_game_state_changed(state: Game.State) -> void:
 	print("DIALOG_MANAGER: _on_game_state_changed %d -> %s" % [ state, Game.state_to_name( state ) ] )
 	match state:

@@ -321,7 +321,7 @@ func wait_until_dialog_open( id: DialogIds.Id ) -> void:
 
 func wait_until_dialog_closed( id: DialogIds.Id ) -> void:
 	var deadline_msec = self._get_wait_deadline_msec()
-	while !self.dialog_manager.is_dialog_closed( id ):
+	while self.dialog_manager.is_dialog_open( id ):
 		await self._check_wait_timeout( deadline_msec, "wait_until_dialog_closed( %d )" % [ id ] )
 		await get_tree().process_frame
 
@@ -351,8 +351,9 @@ func collect_all_achievements() -> void:
 	await get_tree().process_frame
 	
 func select_achievement( id: String ) -> void:
-	var d: Dialog = self.dialog_manager.get_dialog( DialogIds.Id.ACHIEVEMENTS_DIALOG )
+	var d: Dialog = self.dialog_manager.find_dialog( DialogIds.Id.ACHIEVEMENTS_DIALOG )
 	if d == null:
+		push_warning( "ScriptManager: Achievements dialog not found, can not select achievement %s." % [ id ] )
 		return
 		
 	if d.has_method("select_achievement"):
