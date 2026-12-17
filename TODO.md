@@ -80,6 +80,10 @@
 ## Done
 
 
+### 2026-12-17
+#### OFFSTREAM
+- [x] Fixed cancel and confirm reaching dialogs that fade out
+
 ### 2026-12-09
 #### OFFSTREAM
 - [x] Fixed signal errors on repeated skill reset press
