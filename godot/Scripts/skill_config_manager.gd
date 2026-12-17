@@ -156,6 +156,21 @@ func _init() -> void:
 	self.set_max_demo_level( SkillIds.Id.COIN_RAIN, 3 )
 	self.set_max_demo_level( SkillIds.Id.LUCK, 1 )
 
+# Dispatches the notifications of the manager.
+func _notification( what: int ) -> void:
+	match what:
+		NOTIFICATION_PREDELETE:
+			self._free_skill_configs()
+		_:
+			pass
+
+# Frees the skill configs and their level configs.
+func _free_skill_configs() -> void:
+	for skill_config: SkillConfig in self._skills.values():
+		for level_config: SkillLevelConfig in skill_config.levels.values():
+			level_config.free()
+		skill_config.free()
+
 func add( skill_config: SkillConfig ) -> void:
 	var id = skill_config.skill_id()
 	self._skills[ id ] = skill_config
