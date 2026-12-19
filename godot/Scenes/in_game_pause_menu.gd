@@ -40,12 +40,12 @@ func _ready() -> void:
 	Events.game_state_changed.connect( _on_game_state_changed )
 	Events.settings_changed.connect( _on_settings_changed )
 	Events.dialog_opened.connect( _on_dialog_opened )
-	Events.dialog_closed.connect( _on_dialog_closed )
+	Events.dialog_closing.connect( self._on_dialog_closing )
 	Events.pause_state_changed.connect( _on_pause_state_changed )
 #	Events.zone_test_enabled.connect( _on_zone_test_enabled )
 #	Events.zone_test_disabled.connect( _on_zone_test_disabled )
 
-func _on_dialog_closed( id: DialogIds.Id ) -> void:
+func _on_dialog_closing( id: DialogIds.Id ) -> void:
 	match id:
 		DialogIds.Id.SETTING_DIALOG:
 			self.settings_button.grab_focus.call_deferred()

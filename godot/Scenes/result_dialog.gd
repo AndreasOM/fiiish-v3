@@ -72,14 +72,14 @@ func _ready() -> void:
 	distanceResultRow.clear()
 	bestDistanceResultRow.clear()
 	totalDistanceResultRow.clear()
-	Events.dialog_closed.connect( _on_dialog_closed )
+	Events.dialog_closing.connect( self._on_dialog_closing )
 	# Events.game_paused_v1.connect( _on_game_paused )  # OLD SYSTEM - DISABLED
 	# Events.pause_state_changed.connect( _on_pause_state_changed )
 
 #func _on_pause_state_changed( pause_state: PauseManager.PauseState, reason: PauseManager.PauseReason ) -> void:
 #	return
 
-func _on_dialog_closed( id: DialogIds.Id ) -> void:
+func _on_dialog_closing( id: DialogIds.Id ) -> void:
 	match id:
 		DialogIds.Id.SKILL_UPGRADE_DIALOG:
 			self.skill_upgrade_button.grab_focus.call_deferred()

@@ -24,7 +24,9 @@ signal kids_mode_changed( enabled: bool )
 
 signal player_changed( player: Player )
 
+signal dialog_opening( id: DialogIds.Id )
 signal dialog_opened( id: DialogIds.Id )
+signal dialog_closing( id: DialogIds.Id )
 signal dialog_closed( id: DialogIds.Id )
 
 signal developer_message( msg: DeveloperMessage )
@@ -85,9 +87,15 @@ func broadcast_log_event( text: String ) -> void:
 func broadcast_player_changed( player: Player ) -> void:
 	self.player_changed.emit( player )
 
+func broadcast_dialog_opening( id: DialogIds.Id ) -> void:
+	self.dialog_opening.emit( id )
+
 func broadcast_dialog_opened( id: DialogIds.Id ) -> void:
 	self.dialog_opened.emit( id )
 	
+func broadcast_dialog_closing( id: DialogIds.Id ) -> void:
+	self.dialog_closing.emit( id )
+
 func broadcast_dialog_closed( id: DialogIds.Id ) -> void:
 	self.dialog_closed.emit( id )
 	

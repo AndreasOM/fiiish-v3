@@ -57,6 +57,8 @@ func _setup_dialog( dialog: Dialog ) -> void:
 
 func _dialog_closing( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_closing %s" % dialog.name )
+	var id: DialogIds.Id = dialog.id as DialogIds.Id
+	Events.broadcast_dialog_closing( id )
 
 func _dialog_closed( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_closed %s" % dialog.name )
@@ -65,6 +67,8 @@ func _dialog_closed( dialog: Dialog ) -> void:
 
 func _dialog_opening( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_opening %s" % dialog.name )
+	var id: DialogIds.Id = dialog.id as DialogIds.Id
+	Events.broadcast_dialog_opening( id )
 
 func _dialog_opened( dialog: Dialog ) -> void:
 	print( "DIALOG_MANAGER: on_dialog_opened %s" % dialog.name )
