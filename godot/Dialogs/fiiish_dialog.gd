@@ -38,6 +38,62 @@ func _on_state_changed_update_backdrop( _new_state: Dialog.State, _old_state: Di
 	else:
 		self._backdrop_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+# Keeps the focus away from the dialog while it closes.
+func _on_state_changed_update_focus( new_state: Dialog.State, _old_state: Dialog.State ) -> void:
+	match new_state:
+		Dialog.State.CLOSING:
+			self._release_own_focus()
+			self._start_refusing_focus()
+		Dialog.State.CLOSED:
+			self._stop_refusing_focus()
+		Dialog.State.OPENING:
+			self._stop_refusing_focus()
+		Dialog.State.OPEN:
+			self._stop_refusing_focus()
+		Dialog.State.UNINITIALISED:
+			self._stop_refusing_focus()
+		_:
+			pass
+
+# Releases the focus when a control of the dialog has it.
+func _release_own_focus() -> void:
+	var viewport: Viewport = self.get_viewport()
+	if viewport == null:
+		return
+	var focus_owner: Control = viewport.gui_get_focus_owner()
+	if focus_owner == null:
+		return
+	var is_own: bool = self.is_ancestor_of( focus_owner )
+	if !is_own:
+		return
+	focus_owner.release_focus()
+
+# Starts releasing the focus whenever it arrives on a control of the dialog.
+func _start_refusing_focus() -> void:
+	var viewport: Viewport = self.get_viewport()
+	if viewport == null:
+		return
+	var is_refusing: bool = viewport.gui_focus_changed.is_connected( self._on_gui_focus_changed_refuse_focus )
+	if is_refusing:
+		return
+	viewport.gui_focus_changed.connect( self._on_gui_focus_changed_refuse_focus )
+
+# Stops releasing the focus that arrives on a control of the dialog.
+func _stop_refusing_focus() -> void:
+	var viewport: Viewport = self.get_viewport()
+	if viewport == null:
+		return
+	var is_refusing: bool = viewport.gui_focus_changed.is_connected( self._on_gui_focus_changed_refuse_focus )
+	if !is_refusing:
+		return
+	viewport.gui_focus_changed.disconnect( self._on_gui_focus_changed_refuse_focus )
+
+func _on_gui_focus_changed_refuse_focus( control: Control ) -> void:
+	var is_own: bool = self.is_ancestor_of( control )
+	if !is_own:
+		return
+	control.release_focus()
+
 # Hook: adds the backdrop and lets the fader start faded out.
 func _initialise() -> void:
 	match self.backdrop:
@@ -45,6 +101,7 @@ func _initialise() -> void:
 			self._add_tinted_blocker()
 		Backdrop.NONE:
 			pass
+	self.state_changed.connect( self._on_state_changed_update_focus )
 	self._fader = self.get_node_or_null( "Fader" ) as OmgCanvasItemAlphaFader
 	if self._fader == null:
 		return

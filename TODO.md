@@ -80,6 +80,7 @@
 
 ### 2026-12-19
 #### OFFSTREAM
+- [x] Stopped buttons of a dialog that fades out from being pressed by confirm
 - [x] Made focus return when a dialog starts to close, not when it is gone
 
 ### 2026-12-17
